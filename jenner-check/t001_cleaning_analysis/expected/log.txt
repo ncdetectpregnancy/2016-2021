@@ -1,0 +1,1133 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* mock extract standing in for the NC DETECT data the script reads from its network drive */
+3          libname wra '.';
+NOTE: Library WRA assigned path=..
+4          libname preg '.';
+NOTE: Library PREG assigned path=..
+5          data work._mock;
+6          	length Visit_Year $ 4 Age_Group $ 11 RaceDescription $ 16 EthnicityDescription $ 24 InsuranceText $ 20 DispositionText $ 100 County_Type $ 8;
+7          	do i = 1 to 96;
+8          		Visit_Year = put(2016 + mod(i, 6), 4.);
+9          		age = 15 + mod(i * 7, 30);
+10         		if age >= 15 and age < 20 then Age_Group = "15-19 years";
+11         		else if age < 25 then Age_Group = "20-24 years";
+12         		else if age < 30 then Age_Group = "25-29 years";
+13         		else if age < 35 then Age_Group = "30-34 years";
+14         		else if age < 40 then Age_Group = "35-39 years";
+15         		else Age_Group = "40-44 years";
+16         		RaceDescription = scan('Unknown|African|American Indian|Asian|Black|White|Pacific Islander|Other|White|Black or African|White', mod(i * 5, 11) + 1, '|');
+17         		EthnicityDescription = scan('Unknown|Hispanic|Not of Hispanic Origin|Not of Hispanic Origin', mod(i * 3, 4) + 1, '|');
+18         		InsuranceText = scan('Unknown|Insurance Co.|Medicaid|Medicare|Self-pay|Other|Medicaid|Medicaid', mod(i * 3, 8) + 1, '|');
+19         		DispositionText = scan('Unknown|Discharged to home or self-care (routine discharge)|Admitted to hospital floor bed|Died|Other|Transferred/discharged to another short-term general hospital|Left without advice, before triage and registration', mod(i * 5, 7) + 1, '|');
+20         		County_Type = scan('Urban|Rural|Urban|Suburban', mod(i, 4) + 1, '|');
+21         		Pregnancy_Associated = (mod(i, 4) = 0 or mod(i, 7) = 3);
+22         		output;
+23         	end;
+24         	drop i;
+25         run;
+NOTE: DATA WORK._MOCK
+
+
+NOTE: The data set WORK._MOCK has 96 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26         data wra.ncallyears; set work._mock; run;
+NOTE: DATA WRA.NCALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK._MOCK.
+NOTE: The data set WRA.NCALLYEARS has 96 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27         data preg.pregallyears; set work._mock; if Pregnancy_Associated = 1; run;
+NOTE: DATA PREG.PREGALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK._MOCK.
+NOTE: The data set PREG.PREGALLYEARS has 35 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28
+29         /*   START OF NODE: 2. Cleaning & Analysis   */
+30         %LET _CLIENTTASKLABEL='2. Cleaning & Analysis';
+31         %LET _CLIENTPROCESSFLOWNAME='Process Flow';
+32         %LET _CLIENTPROJECTPATH='Z:\NC DETECT\NC DETECT 2022.egp';
+33         %LET _CLIENTPROJECTPATHHOST='UNC-PF2BDXGN';
+34         %LET _CLIENTPROJECTNAME='NC DETECT 2022.egp';
+35         %LET _SASPROGRAMFILE='';
+36         %LET _SASPROGRAMFILEHOST='';
+37
+38         /*DESCRIPTIVE STATISTICS AND ONE-SAMPLE T-TESTS
+39         update variables to not have "Unknown" so they're not in analysis*/
+40
+41
+42         /*Nickname Libraries*/
+43         LIBNAME wra '.';
+NOTE: Library WRA assigned path=..
+44         LIBNAME preg '.';
+NOTE: Library PREG assigned path=..
+45         LIBNAME ncdetect '.';
+NOTE: Library NCDETECT assigned path=..
+46
+47         PROC FORMAT; /*Changing format in Pregnancy_Associated & Pregnancy_Related to be Yes/No*/
+48         	VALUE Pregnancy_Associatedf 0="No" 1="Yes";
+49         	RUN;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT Pregnancy_Associatedf defined (2 ranges).
+50
+51         DATA ncallyears;
+52         	SET wra.ncallyears;
+53         	RUN;
+NOTE: DATA WORK.NCALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WRA.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54
+55         DATA pregallyears;
+56         	SET preg.pregallyears;
+57         	RUN;
+NOTE: DATA WORK.PREGALLYEARS
+
+
+NOTE: There were 35 observations read from the data set PREG.PREGALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS has 35 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58
+59         DATA ncallyears; /*Create simple disposition variable*/
+60         	LENGTH Dispo_Simple $ 40;
+61         	SET ncallyears;
+62         	IF DispositionText = 'Unknown' THEN Dispo_Simple =" ";
+63         	ELSE IF DispositionText = 'Admitted to Psychiatric Unit' THEN Dispo_Simple = 'Admitted';
+64         	ELSE IF DispositionText = 'Admitted to hospital floor bed' THEN Dispo_Simple = 'Admitted';
+65         	ELSE IF DispositionText = 'Admitted to intensive care unit' THEN Dispo_Simple = 'Admitted';
+66         	ELSE IF DispositionText = 'Admitted to intermediate care/telemetry unit' THEN Dispo_Simple = 'Admitted';
+67         	ELSE IF DispositionText = 'Admitted to medical intensive care unit' THEN Dispo_Simple = 'Admitted';
+68         	ELSE IF DispositionText = 'Died' THEN Dispo_Simple = 'Died';
+69         	ELSE IF DispositionText = 'Discharged to home or self-care (routine discharge)' THEN Dispo_Simple = 'Discharged';
+70         	ELSE IF DispositionText = 'Transferred/discharged to home under care of a home IV drug therapy provider' THEN Dispo_Simple = 'Discharged';
+71         	ELSE IF DispositionText = 'Transferred/discharged to home under care of certified home care provider/program' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+72         	ELSE IF DispositionText = 'Transferred/discharged to prison or jail' THEN Dispo_Simple = 'Discharged';
+73         	ELSE IF DispositionText = 'Left after receiving medical advice against leaving (i.e., left AMA)' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+74         	ELSE IF DispositionText = 'Left with advice, after triage and before registration' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+75         	ELSE IF DispositionText = 'Left without advice, before triage and registration' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+76         	ELSE IF DispositionText = 'Left without receiving medical advice against leaving (includes left without being seen, eloped)' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+77         	ELSE IF DispositionText = 'Other' THEN Dispo_Simple = 'Other';
+78         	ELSE IF DispositionText = 'Placed in designated observation unit (not considered an inpatient hospital admission)' THEN Dispo_Simple = 'Observation';
+79         	ELSE IF DispositionText = 'Transferred/discharged to another short-term general hospital' THEN Dispo_Simple = 'Transfer to Another Hospital';
+80         	ELSE IF DispositionText = 'Transferred/discharged to another type of institution' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+81         	ELSE IF DispositionText = 'Transferred/discharged to institution other than a prison or jail' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+82         	ELSE IF DispositionText = 'Transferred/discharged to intermediate care facility' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+83         	ELSE IF DispositionText = 'Transferred/discharged to skilled nursing facility' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+84         	RUN;
+NOTE: DATA WORK.NCALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+85         DATA pregallyears; /*Create simple disposition variable*/
+86         	LENGTH Dispo_Simple $ 40;
+87         	SET pregallyears;
+88         	IF DispositionText = 'Unknown' THEN Dispo_Simple =" ";
+89         	ELSE IF DispositionText = 'Admitted to Psychiatric Unit' THEN Dispo_Simple = 'Admitted';
+90         	ELSE IF DispositionText = 'Admitted to hospital floor bed' THEN Dispo_Simple = 'Admitted';
+91         	ELSE IF DispositionText = 'Admitted to intensive care unit' THEN Dispo_Simple = 'Admitted';
+92         	ELSE IF DispositionText = 'Admitted to intermediate care/telemetry unit' THEN Dispo_Simple = 'Admitted';
+93         	ELSE IF DispositionText = 'Admitted to medical intensive care unit' THEN Dispo_Simple = 'Admitted';
+94         	ELSE IF DispositionText = 'Died' THEN Dispo_Simple = 'Died';
+95         	ELSE IF DispositionText = 'Discharged to home or self-care (routine discharge)' THEN Dispo_Simple = 'Discharged';
+96         	ELSE IF DispositionText = 'Transferred/discharged to home under care of a home IV drug therapy provider' THEN Dispo_Simple = 'Discharged';
+97         	ELSE IF DispositionText = 'Transferred/discharged to home under care of certified home care provider/program' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+98         	ELSE IF DispositionText = 'Transferred/discharged to prison or jail' THEN Dispo_Simple = 'Discharged';
+99         	ELSE IF DispositionText = 'Left after receiving medical advice against leaving (i.e., left AMA)' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+100        	ELSE IF DispositionText = 'Left with advice, after triage and before registration' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+101        	ELSE IF DispositionText = 'Left without advice, before triage and registration' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+102        	ELSE IF DispositionText = 'Left without receiving medical advice against leaving (includes left without being seen, eloped)' THEN Dispo_Simple = 'Left AMA or Without Being Seen';
+103        	ELSE IF DispositionText = 'Other' THEN Dispo_Simple = 'Other';
+104        	ELSE IF DispositionText = 'Placed in designated observation unit (not considered an inpatient hospital admission)' THEN Dispo_Simple = 'Observation';
+105        	ELSE IF DispositionText = 'Transferred/discharged to another short-term general hospital' THEN Dispo_Simple = 'Transfer to Another Hospital';
+106        	ELSE IF DispositionText = 'Transferred/discharged to another type of institution' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+107        	ELSE IF DispositionText = 'Transferred/discharged to institution other than a prison or jail' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+108        	ELSE IF DispositionText = 'Transferred/discharged to intermediate care facility' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+109        	ELSE IF DispositionText = 'Transferred/discharged to skilled nursing facility' THEN Dispo_Simple = 'Transfer to Other Healthcare';
+110        	RUN;
+NOTE: DATA WORK.PREGALLYEARS
+
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS has 35 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112        /*RACE*/
+113        DATA ncallyears; /*Excluding Unknowns from Race, Combining Asian & Pacific Islander*/
+114        	LENGTH Race_Nounknowns $ 30;
+115        	SET ncallyears;
+116        	IF RaceDescription = 'Unknown' THEN Race_Nounknowns =" ";
+117        	ELSE IF RaceDescription = 'African' THEN Race_Nounknowns = 'Black or African American';
+118        	ELSE IF RaceDescription = 'American Indian' THEN Race_Nounknowns = 'American Indian';
+119        	ELSE IF RaceDescription = 'Asian' THEN Race_Nounknowns = 'Asian & Pacific Islander';
+120        	ELSE IF RaceDescription = 'Asian or Pacific' THEN Race_Nounknowns = 'Asian & Pacific Islander';
+121        	ELSE IF RaceDescription = 'Black' THEN Race_Nounknowns = 'Black or African American';
+122        	ELSE IF RaceDescription = 'Black or African' THEN Race_Nounknowns = 'Black or African American';
+123        	ELSE IF RaceDescription = 'European' THEN Race_Nounknowns = 'Other';
+124        	ELSE IF RaceDescription = 'Hispanic or Lati' THEN Race_Nounknowns = 'Other';
+125        	ELSE IF RaceDescription = 'Middle Eastern o' THEN Race_Nounknowns = 'Other';
+126        	ELSE IF RaceDescription = 'Other' THEN Race_Nounknowns = 'Other';
+127        	ELSE IF RaceDescription = 'Pacific Islander' THEN Race_Nounknowns = 'Asian & Pacific Islander';
+128        	ELSE IF RaceDescription = 'White' THEN Race_Nounknowns = 'White';
+129        	RUN;
+NOTE: DATA WORK.NCALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+130        DATA pregallyears; /*Excluding Unknowns from Race, Combining Asian & Pacific Islander*/
+131        	LENGTH Race_Nounknowns $ 30;
+132        	SET pregallyears;
+133        	IF RaceDescription = 'Unknown' THEN Race_Nounknowns =" ";
+134        	ELSE IF RaceDescription = 'African' THEN Race_Nounknowns = 'Black or African American';
+135        	ELSE IF RaceDescription = 'American Indian' THEN Race_Nounknowns = 'American Indian';
+136        	ELSE IF RaceDescription = 'Asian' THEN Race_Nounknowns = 'Asian & Pacific Islander';
+137        	ELSE IF RaceDescription = 'Asian or Pacific' THEN Race_Nounknowns = 'Asian & Pacific Islander';
+138        	ELSE IF RaceDescription = 'Black' THEN Race_Nounknowns = 'Black or African American';
+139        	ELSE IF RaceDescription = 'Black or African' THEN Race_Nounknowns = 'Black or African American';
+140        	ELSE IF RaceDescription = 'European' THEN Race_Nounknowns = 'Other';
+141        	ELSE IF RaceDescription = 'Hispanic or Lati' THEN Race_Nounknowns = 'Other';
+142        	ELSE IF RaceDescription = 'Middle Eastern o' THEN Race_Nounknowns = 'Other';
+143        	ELSE IF RaceDescription = 'Other' THEN Race_Nounknowns = 'Other';
+144        	ELSE IF RaceDescription = 'Pacific Islander' THEN Race_Nounknowns = 'Asian & Pacific Islander';
+145        	ELSE IF RaceDescription = 'White' THEN Race_Nounknowns = 'White';
+146        	RUN;
+NOTE: DATA WORK.PREGALLYEARS
+
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS has 35 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+147
+148        /*ETHNICITY*/
+149        DATA ncallyears; /*Excluding <<<2016 values>>> & Unknowns from Ethnicity*/
+150        	LENGTH Ethnicity_Nounknowns $ 24;
+151        	SET ncallyears;
+152        	IF EthnicityDescription = 'Unknown' THEN Ethnicity_Nounknowns =" ";
+153        	ELSE IF EthnicityDescription = 'Hispanic' THEN Ethnicity_Nounknowns = 'Hispanic Origin';
+154        	ELSE IF EthnicityDescription = 'Not of Hispanic Origin' THEN Ethnicity_Nounknowns = 'Not of Hispanic Origin';
+155        	RUN;
+NOTE: DATA WORK.NCALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+156        DATA pregallyears; /*Excluding <<<2016 values>>> & Unknowns from Ethnicity*/
+157        	LENGTH Ethnicity_Nounknowns $ 24;
+158        	SET pregallyears;
+159        	IF EthnicityDescription = 'Unknown' THEN Ethnicity_Nounknowns =" ";
+160        	ELSE IF EthnicityDescription = 'Hispanic' THEN Ethnicity_Nounknowns = 'Hispanic Origin';
+161        	ELSE IF EthnicityDescription = 'Not of Hispanic Origin' THEN Ethnicity_Nounknowns = 'Not of Hispanic Origin';
+162        	RUN;
+NOTE: DATA WORK.PREGALLYEARS
+
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS has 35 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+163
+164        /*INSURANCE PAYER*/
+165        DATA ncallyears; /*Excluding Unknowns & combining all non-Medicaid values into 1 non-Medicaid value*/
+166        	LENGTH Insurance_NoUnknowns $ 30;
+167        	SET ncallyears;
+168        	IF InsuranceText = 'Unknown' THEN Insurance_NoUnknowns =" ";
+169        	ELSE IF InsuranceText = 'Insurance Co.' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+170        	ELSE IF InsuranceText = 'Medicaid' THEN Insurance_NoUnknowns = 'Medicaid';
+171        	ELSE IF InsuranceText = 'Medicare' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+172        	ELSE IF InsuranceText = 'No charge' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+173        	ELSE IF InsuranceText = "Other Gov't." THEN Insurance_NoUnknowns = 'Non-Medicaid';
+174        	ELSE IF InsuranceText = 'Self-pay' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+175        	ELSE IF InsuranceText = "Worker's Comp." THEN Insurance_NoUnknowns = 'Non-Medicaid';
+176        	ELSE IF InsuranceText = 'Other' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+177        	RUN;
+NOTE: DATA WORK.NCALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+178        DATA pregallyears; /*Excluding Unknowns & combining all non-Medicaid values into 1 non-Medicaid value*/
+179        	LENGTH Insurance_NoUnknowns $ 30;
+180        	SET pregallyears;
+181        	IF InsuranceText = 'Unknown' THEN Insurance_NoUnknowns =" ";
+182        	ELSE IF InsuranceText = 'Insurance Co.' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+183        	ELSE IF InsuranceText = 'Medicaid' THEN Insurance_NoUnknowns = 'Medicaid';
+184        	ELSE IF InsuranceText = 'Medicare' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+185        	ELSE IF InsuranceText = 'No charge' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+186        	ELSE IF InsuranceText = "Other Gov't." THEN Insurance_NoUnknowns = 'Non-Medicaid';
+187        	ELSE IF InsuranceText = 'Self-pay' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+188        	ELSE IF InsuranceText = "Worker's Comp." THEN Insurance_NoUnknowns = 'Non-Medicaid';
+189        	ELSE IF InsuranceText = 'Other' THEN Insurance_NoUnknowns = 'Non-Medicaid';
+190        	RUN;
+NOTE: DATA WORK.PREGALLYEARS
+
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS has 35 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+191
+192        PROC FREQ data=ncAllYears; /*TABLE 1. WRA Proportions and Counts of Demographics by Year*/
+193        	TABLES Visit_Year / Missing;
+194        	TABLES Age_Group / Missing;
+195        /*	TABLES RaceDescription / Missing;
+196        	TABLES EthnicityDescription / Missing; */
+197        	TABLES County_Type / Missing;
+198        	TABLES InsuranceText / Missing;
+199        	TABLES Insurance_NoUnknowns / Missing;
+200        	TABLES Dispo_Simple / Missing;
+201        	TITLE "2016-2021 All ED Visits for WRA";
+202        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+203        PROC FREQ data=pregAllYears; /*TABLE 1. Pregnancy-Related Proportions and Counts of Demographics by Year*/
+204        	TABLES Visit_Year / Missing;
+205        	TABLES Age_Group / Missing;
+206        /*	TABLES RaceDescription / Missing;
+207        	TABLES EthnicityDescription / Missing;*/
+208        	TABLES County_Type / Missing;
+209        	TABLES InsuranceText / Missing;
+210        	TABLES Insurance_NoUnknowns / Missing;
+211        	TABLES Dispo_Simple / Missing;
+212        	TITLE "2016-2021 All Pregnancy-Related ED Visits";
+213        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+214
+215        DATA ncnot2016; /*evaluating proportions for Race & Ethnicity excluding 2016 values*/
+216        	SET ncAllYears;
+217        	if (Visit_Year > 2016);
+218        	RUN;
+NOTE: DATA WORK.NCNOT2016
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      217:6
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCNOT2016 has 80 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+219        DATA pregnot2016;
+220        	SET pregallyears;
+221        	IF (Visit_Year > 2016);
+222        	RUN;
+NOTE: DATA WORK.PREGNOT2016
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      221:6
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGNOT2016 has 26 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+223
+224        PROC FREQ data=ncnot2016; /*TABLE 1. WRA Proportions and Counts of Demographics by Year*/
+225        	TABLES Race_Nounknowns / Missing;
+226        	TABLES Ethnicity_Nounknowns / Missing;
+227        	TITLE "2017-2021 All ED Visits for WRA";
+228        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+229        PROC FREQ data=pregnot2016; /*TABLE 1. Pregnancy-Related Proportions and Counts of Demographics by Year*/
+230        	TABLES Race_Nounknowns / Missing;
+231        	TABLES Ethnicity_Nounknowns / Missing;
+232        	TITLE "2017-2021 All Pregnancy-Related ED Visits";
+233        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+234
+235        DATA ncnot2016; /*Updating payer values to be more specific than Medicaid and Non-Medicaid*/
+236        	LENGTH Insurance_logreg $ 30;
+237        	SET ncnot2016;
+238        	IF InsuranceText = 'Unknown' THEN Insurance_logreg =" ";
+239        	ELSE IF InsuranceText = 'Insurance Co.' THEN Insurance_logreg = 'Private';
+240        	ELSE IF InsuranceText = 'Medicaid' THEN Insurance_logreg = 'Medicaid';
+241        	ELSE IF InsuranceText = 'Medicare' THEN Insurance_logreg = 'Non-Medicaid Government Payer';
+242        	ELSE IF InsuranceText = 'No charge' THEN Insurance_logreg = 'Other';
+243        	ELSE IF InsuranceText = "Other Gov't." THEN Insurance_logreg = 'Non-Medicaid Government Payer';
+244        	ELSE IF InsuranceText = 'Self-pay' THEN Insurance_logreg = 'Self-pay';
+245        	ELSE IF InsuranceText = "Worker's Comp." THEN Insurance_logreg = 'Other';
+246        	ELSE IF InsuranceText = 'Other' THEN Insurance_logreg = 'Other';
+247        	RUN;
+NOTE: DATA WORK.NCNOT2016
+
+
+NOTE: There were 80 observations read from the data set WORK.NCNOT2016.
+NOTE: The data set WORK.NCNOT2016 has 80 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+248        DATA pregallyears; /*Updating payer values to be more specific than Medicaid and Non-Medicaid*/
+249        	LENGTH Insurance_logreg $ 30;
+250        	SET pregallyears;
+251        	IF InsuranceText = 'Unknown' THEN Insurance_logreg =" ";
+252        	ELSE IF InsuranceText = 'Insurance Co.' THEN Insurance_logreg = 'Private';
+253        	ELSE IF InsuranceText = 'Medicaid' THEN Insurance_logreg = 'Medicaid';
+254        	ELSE IF InsuranceText = 'Medicare' THEN Insurance_logreg = 'Non-Medicaid Government Payer';
+255        	ELSE IF InsuranceText = 'No charge' THEN Insurance_logreg = 'Other';
+256        	ELSE IF InsuranceText = "Other Gov't." THEN Insurance_logreg = 'Non-Medicaid Government Payer';
+257        	ELSE IF InsuranceText = 'Self-pay' THEN Insurance_logreg = 'Self-pay';
+258        	ELSE IF InsuranceText = "Worker's Comp." THEN Insurance_logreg = 'Other';
+259        	ELSE IF InsuranceText = 'Other' THEN Insurance_logreg = 'Other';
+260        	RUN;
+NOTE: DATA WORK.PREGALLYEARS
+
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS has 35 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+261        DATA ncallyears; /*Updating payer values to be more specific than Medicaid and Non-Medicaid*/
+262        	LENGTH Insurance_logreg $ 30;
+263        	SET ncallyears;
+264        	IF InsuranceText = 'Unknown' THEN Insurance_logreg =" ";
+265        	ELSE IF InsuranceText = 'Insurance Co.' THEN Insurance_logreg = 'Private';
+266        	ELSE IF InsuranceText = 'Medicaid' THEN Insurance_logreg = 'Medicaid';
+267        	ELSE IF InsuranceText = 'Medicare' THEN Insurance_logreg = 'Non-Medicaid Government Payer';
+268        	ELSE IF InsuranceText = 'No charge' THEN Insurance_logreg = 'Other';
+269        	ELSE IF InsuranceText = "Other Gov't." THEN Insurance_logreg = 'Non-Medicaid Government Payer';
+270        	ELSE IF InsuranceText = 'Self-pay' THEN Insurance_logreg = 'Self-pay';
+271        	ELSE IF InsuranceText = "Worker's Comp." THEN Insurance_logreg = 'Other';
+272        	ELSE IF InsuranceText = 'Other' THEN Insurance_logreg = 'Other';
+273        	RUN;
+NOTE: DATA WORK.NCALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+274
+275        /*Creating datasets for individual years*/
+276        DATA nc2016;
+277        	SET ncAllYears;
+278        	if (Visit_Year = 2016);
+279        	RUN;
+NOTE: DATA WORK.NC2016
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      278:6
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NC2016 has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+280        	DATA nc2017;
+281        	SET ncAllYears;
+282        	if (Visit_Year = 2017);
+283        	RUN;
+NOTE: DATA WORK.NC2017
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      282:6
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NC2017 has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+284        	DATA nc2018;
+285        	SET ncAllYears;
+286        	if (Visit_Year = 2018);
+287        	RUN;
+NOTE: DATA WORK.NC2018
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      286:6
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NC2018 has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+288        	DATA nc2019;
+289        	SET ncAllYears;
+290        	if (Visit_Year = 2019);
+291        	RUN;
+NOTE: DATA WORK.NC2019
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      290:6
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NC2019 has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+292        	DATA nc2020;
+293        	SET ncAllYears;
+294        	if (Visit_Year = 2020);
+295        	RUN;
+NOTE: DATA WORK.NC2020
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      294:6
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NC2020 has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+296        	DATA nc2021;
+297        	SET ncAllYears;
+298        	if (Visit_Year = 2021);
+299        	RUN;
+NOTE: DATA WORK.NC2021
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      298:6
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NC2021 has 16 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+300
+301        DATA preg2016;
+302        	SET pregAllYears;
+303        	if (Visit_Year = 2016);
+304        	RUN;
+NOTE: DATA WORK.PREG2016
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      303:6
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREG2016 has 9 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+305        	DATA preg2017;
+306        	SET pregAllYears;
+307        	if (Visit_Year = 2017);
+308        	RUN;
+NOTE: DATA WORK.PREG2017
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      307:6
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREG2017 has 2 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+309        	DATA preg2018;
+310        	SET pregAllYears;
+311        	if (Visit_Year = 2018);
+312        	RUN;
+NOTE: DATA WORK.PREG2018
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      311:6
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREG2018 has 9 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+313        	DATA preg2019;
+314        	SET pregAllYears;
+315        	if (Visit_Year = 2019);
+316        	RUN;
+NOTE: DATA WORK.PREG2019
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      315:6
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREG2019 has 3 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+317        	DATA preg2020;
+318        	SET pregAllYears;
+319        	if (Visit_Year = 2020);
+320        	RUN;
+NOTE: DATA WORK.PREG2020
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      319:6
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREG2020 has 10 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+321        	DATA preg2021;
+322        	SET pregAllYears;
+323        	if (Visit_Year = 2021);
+324        	RUN;
+NOTE: DATA WORK.PREG2021
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      323:6
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREG2021 has 2 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+325
+326        /*Mean age*/
+327        PROC MEANS data=pregallyears N NMISS MAX MIN MEAN STD;
+328        	TITLE 'Mean Age pregnancy-related ED Visits';
+329        	proc means data=preg2016 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+330        	proc means data=preg2017 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+331        	proc means data=preg2018 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+332        	proc means data=preg2019 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+333        	proc means data=preg2020 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+334        	proc means data=preg2021 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+335        	proc means data=pregallyears mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+336
+337        	PROC MEANS data=ncallyears N NMISS MAX MIN MEAN STD;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+338        	TITLE 'Mean Age ED Visits for all WRA';
+339        	proc means data=nc2016 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+340        	proc means data=nc2017 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+341        	proc means data=nc2018 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+342        	proc means data=nc2019 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+343        	proc means data=nc2020 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+344        	proc means data=nc2021 mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+345        	proc means data=ncallyears mean std;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+346        	RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+347
+348        /*Calculate proportions for each year*/
+349        PROC FREQ data=preg2016;
+350        	TABLES Visit_Year / Missing;
+351        	TABLES Age_Group / Missing;
+352        	TABLES Race_Nounknowns / Missing;
+353        	TABLES Ethnicity_Nounknowns / Missing;
+354        	TABLES County_Type / Missing;
+355        	TABLES Insurance_logreg / Missing;
+356        	TABLES Dispo_Simple / Missing;
+357        	TITLE "2016 Pregnancy-Related";
+358        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+359        PROC FREQ data=preg2017;
+360        	TABLES Visit_Year / Missing;
+361        	TABLES Age_Group / Missing;
+362        	TABLES Race_Nounknowns / Missing;
+363        	TABLES Ethnicity_Nounknowns / Missing;
+364        	TABLES County_Type / Missing;
+365        	TABLES Insurance_logreg / Missing;
+366        	TABLES Dispo_Simple / Missing;
+367        	TITLE "2017 Pregnancy-Related";
+368        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+369        PROC FREQ data=preg2018;
+370        	TABLES Visit_Year / Missing;
+371        	TABLES Age_Group / Missing;
+372        	TABLES Race_Nounknowns / Missing;
+373        	TABLES Ethnicity_Nounknowns / Missing;
+374        	TABLES County_Type / Missing;
+375        	TABLES Insurance_logreg / Missing;
+376        	TABLES Dispo_Simple / Missing;
+377        	TITLE "2018 Pregnancy-Related";
+378        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+379        PROC FREQ data=preg2019;
+380        	TABLES Visit_Year / Missing;
+381        	TABLES Age_Group / Missing;
+382        	TABLES Race_Nounknowns / Missing;
+383        	TABLES Ethnicity_Nounknowns / Missing;
+384        	TABLES County_Type / Missing;
+385        	TABLES Insurance_logreg / Missing;
+386        	TABLES Dispo_Simple / Missing;
+387        	TITLE "2019 Pregnancy-Related";
+388        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+389        PROC FREQ data=preg2020;
+390        	TABLES Visit_Year / Missing;
+391        	TABLES Age_Group / Missing;
+392        	TABLES Race_Nounknowns / Missing;
+393        	TABLES Ethnicity_Nounknowns / Missing;
+394        	TABLES County_Type / Missing;
+395        	TABLES Insurance_logreg / Missing;
+396        	TABLES Dispo_Simple / Missing;
+397        	TITLE "2020 Pregnancy-Related";
+398        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+399        PROC FREQ data=preg2021;
+400        	TABLES Visit_Year / Missing;
+401        	TABLES Age_Group / Missing;
+402        	TABLES Race_Nounknowns / Missing;
+403        	TABLES Ethnicity_Nounknowns / Missing;
+404        	TABLES County_Type / Missing;
+405        	TABLES Insurance_logreg / Missing;
+406        	TABLES Dispo_Simple / Missing;
+407        	TITLE "2021 Pregnancy-Related";
+408        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+409        PROC FREQ data=nc2016;
+410        	TABLES Visit_Year / Missing;
+411        	TABLES Age_Group / Missing;
+412        	TABLES Race_Nounknowns / Missing;
+413        	TABLES Ethnicity_Nounknowns / Missing;
+414        	TABLES County_Type / Missing;
+415        	TABLES Insurance_logreg / Missing;
+416        	TABLES Dispo_Simple / Missing;
+417        	TITLE "2016 All ED Visits for WRA";
+418        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+419        PROC FREQ data=nc2017;
+420        	TABLES Visit_Year / Missing;
+421        	TABLES Age_Group / Missing;
+422        	TABLES Race_Nounknowns / Missing;
+423        	TABLES Ethnicity_Nounknowns / Missing;
+424        	TABLES County_Type / Missing;
+425        	TABLES Insurance_logreg / Missing;
+426        	TABLES Dispo_Simple / Missing;
+427        	TITLE "2017 All ED Visits for WRA";
+428        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+429        PROC FREQ data=nc2018;
+430        	TABLES Visit_Year / Missing;
+431        	TABLES Age_Group / Missing;
+432        	TABLES Race_Nounknowns / Missing;
+433        	TABLES Ethnicity_Nounknowns / Missing;
+434        	TABLES County_Type / Missing;
+435        	TABLES Insurance_logreg / Missing;
+436        	TABLES Dispo_Simple / Missing;
+437        	TITLE "2018 All ED Visits for WRA";
+438        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+439        PROC FREQ data=nc2019;
+440        	TABLES Visit_Year / Missing;
+441        	TABLES Age_Group / Missing;
+442        	TABLES Race_Nounknowns / Missing;
+443        	TABLES Ethnicity_Nounknowns / Missing;
+444        	TABLES County_Type / Missing;
+445        	TABLES Insurance_logreg / Missing;
+446        	TABLES Dispo_Simple / Missing;
+447        	TITLE "2019 All ED Visits for WRA";
+448        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+449        PROC FREQ data=nc2020;
+450        	TABLES Visit_Year / Missing;
+451        	TABLES Age_Group / Missing;
+452        	TABLES Race_Nounknowns / Missing;
+453        	TABLES Ethnicity_Nounknowns / Missing;
+454        	TABLES County_Type / Missing;
+455        	TABLES Insurance_logreg / Missing;
+456        	TABLES Dispo_Simple / Missing;
+457        	TITLE "2020 All ED Visits for WRA";
+458        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+459        PROC FREQ data=nc2021;
+460        	TABLES Visit_Year / Missing;
+461        	TABLES Age_Group / Missing;
+462        	TABLES Race_Nounknowns / Missing;
+463        	TABLES Ethnicity_Nounknowns / Missing;
+464        	TABLES County_Type / Missing;
+465        	TABLES Insurance_logreg / Missing;
+466        	TABLES Dispo_Simple / Missing;
+467        	TITLE "2021 All ED Visits for WRA";
+468        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+469
+470        /*Check final numbers in spreadsheet*/
+471        PROC FREQ data=pregAllYears;
+472        	TABLES Visit_Year / Missing;
+473        	TABLES Age_Group / Missing;
+474        /*	TABLES Race_Nounknowns / Missing;
+475        	TABLES Ethnicity_Nounknowns / Missing;*/
+476        	TABLES County_Type / Missing;
+477        	TABLES Insurance_nounknowns / Missing;
+478        	TABLES Insurance_logreg / Missing;
+479        	TABLES Dispo_Simple / Missing;
+480        	TITLE "2016-2020 All Pregnancy-Related";
+481        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+482        PROC FREQ data=pregnot2016;
+483        	TABLES Race_Nounknowns / Missing;
+484        	TABLES Ethnicity_Nounknowns / Missing;
+485        	TITLE "2017-2020 All Pregnancy-Related";
+486        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+487        PROC FREQ data=ncAllYears;
+488        	TABLES Visit_Year / Missing;
+489        	TABLES Age_Group / Missing;
+490        /*	TABLES Race_Nounknowns / Missing;
+491        	TABLES Ethnicity_Nounknowns / Missing;*/
+492        	TABLES County_Type / Missing;
+493        	TABLES Insurance_nounknowns / Missing;
+494        	TABLES Insurance_logreg / Missing;
+495        	TABLES Dispo_Simple / Missing;
+496        	TITLE "2016-2020 All ED visits for WRA";
+497        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+498        PROC FREQ data=ncnot2016;
+499        	TABLES Race_Nounknowns / Missing;
+500        	TABLES Ethnicity_Nounknowns / Missing;
+501        	TITLE "2017-2020 All ED visits for WRA";
+502        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+503
+504
+505        /*Calculate One sample t-tests comparing proportion pregnancy-associated to proportion of population estimated to be pregnant*/
+506        PROC TTEST data=ncAllYears alpha=0.05  h0=0.046 sides=u; /*TABLE B. One Sample T-Test*/
+507            VAR Pregnancy_Associated;
+508        	TITLE "TABLE A--One Sample T-test 2016-2019"; /*update to include 2020*/
+509        	RUN;
+NOTE: PROC TTEST data=WORK.NCALLYEARS
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+510        PROC TTEST data=nc2016 alpha=0.05  h0=0.047 sides=u;
+511            VAR Pregnancy_Associated;
+512        	TITLE "2016 One Sample T-test";
+513        	RUN;
+NOTE: PROC TTEST data=WORK.NC2016
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel1.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot1.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+514        PROC TTEST data=nc2017 alpha=0.05  h0=0.046 sides=u;
+515            VAR Pregnancy_Associated;
+516        	TITLE "2017 One Sample T-test";
+517        	RUN;
+NOTE: PROC TTEST data=WORK.NC2017
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel2.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot2.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+518        PROC TTEST data=nc2018 alpha=0.05  h0=0.046 sides=u;
+519            VAR Pregnancy_Associated;
+520        	TITLE "2018 One Sample T-test";
+521        	RUN;
+NOTE: PROC TTEST data=WORK.NC2018
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel3.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot3.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+522        PROC TTEST data=nc2019 alpha=0.05  h0=0.045 sides=u;
+523            VAR Pregnancy_Associated;
+524        	TITLE "2019 One Sample T-test";
+525        	RUN;
+NOTE: PROC TTEST data=WORK.NC2019
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel4.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot4.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+526
+527        /*Calculate One sample t-tests stratifying demographics for Pregnancy-Associated Visits*/
+528        /*AGE GROUPS*/
+529        PROC FREQ data=pregAllYears;/*15-19*/
+530        	TABLES Age_Group / binomial (p=0.165);
+531        	TITLE 'Age Stratification 2016-2020';
+532        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+533        PROC FREQ data=pregAllYears;/*20-24*/
+534        	TABLES Age_Group / binomial (p=0.166 level=2);
+535        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+536        PROC FREQ data=pregAllYears;/*25-29*/
+537        	TABLES Age_Group / binomial (p=0.176 level=3);
+538        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+539        PROC FREQ data=pregAllYears;/*30-34*/
+540        	TABLES Age_Group / binomial (p=0.167 level=4);
+541        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+542        PROC FREQ data=pregAllYears;/*35-39*/
+543        	TABLES Age_Group / binomial (p=0.165 level=5);
+544        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+545        PROC FREQ data=pregAllYears;/*40-44*/
+546        	TABLES Age_Group / binomial (p=0.162 level=6);
+547        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+548
+549        /*RACE - NOT INCLUDING 2016*/
+550        PROC FREQ data=pregnot2016;/*American Indian*/
+551        	TABLES Race_Nounknowns / binomial (p=0.018);
+552        	TITLE 'Race Stratification 2017-2021';
+553        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+554        PROC FREQ data=pregnot2016;/*Asian & Pacific Islander*/
+555        	TABLES Race_Nounknowns / binomial (p=0.044 level=2);
+556        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+557        PROC FREQ data=pregnot2016;/*Black*/
+558        	TABLES Race_Nounknowns / binomial (p=0.257 level=3);
+559        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+560        /*PROC FREQ data=pregnot2016; Other
+561        	TABLES Race_Nounknowns / binomial (p=0.??? level=4);
+562        	RUN;*/
+563        PROC FREQ data=pregnot2016; /*White*/
+564        	TABLES Race_Nounknowns / binomial (p=0.681 level=5);
+565        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+566
+567        /*ETHNICITY - NOT INCLUDING 2016*/
+568        PROC FREQ data=pregnot2016;/*Hispanic*/
+569        	TABLES Ethnicity_Nounknowns / binomial (p=0.109);
+570        	TITLE 'Ethnicity Stratification 2017-2021';
+571        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+572        PROC FREQ data=pregnot2016;/*Not of Hispanic Origin*/
+573        	TABLES Ethnicity_Nounknowns / binomial (p=0.892 level=2);
+574        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+575
+576        /*TYPE OF COUNTY*/
+577        PROC FREQ data=pregAllYears;/*Rural*/
+578        	TABLES County_Type / binomial (p=0.355);
+579        	TITLE 'Rural';
+580        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+581        PROC FREQ data=pregAllYears;/*Suburban*/
+582        	TABLES County_Type / binomial (p=0.252 level=2);
+583        	TITLE 'Suburban';
+584        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+585        PROC FREQ data=pregAllYears;/*Urban*/
+586        	TABLES County_Type / binomial (p=0.393 level=3);
+587        	TITLE 'Urban';
+588        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+589
+590        /*INSURANCE PAYER*/
+591        PROC FREQ data=pregAllYears;/*Medicaid*/
+592        	TABLES Insurance_NoUnknowns / binomial (p=0.545);
+593        	TITLE 'Medicaid';
+594        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+595        PROC FREQ data=pregAllYears;/*Medicaid*/
+596        	TABLES Insurance_NoUnknowns / binomial (p=0.455 level=2);
+597        	TITLE 'Non-Medicaid';
+598        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+599
+600        /*DEMOGRAPHICS FOR ADMISSION FROM ED VISIT*/
+601        DATA admittedallyears;
+602        	SET ncAllYears;
+603        	if (Dispo_Simple = 'Admitted');
+604        	RUN;
+NOTE: DATA WORK.ADMITTEDALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.ADMITTEDALLYEARS has 13 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+605        DATA pregadmitallyears;
+606        	SET pregallyears;
+607        	if (Dispo_Simple = 'Admitted');
+608        	RUN;
+NOTE: DATA WORK.PREGADMITALLYEARS
+
+
+NOTE: There were 35 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGADMITALLYEARS has 3 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+609
+610        /*count by year visits ending in admission*/
+611        PROC FREQ data=admittedallyears;/*counts ending admission*/
+612        	TABLES Visit_Year;
+613        	TITLE 'All ED visits for WRA ending in admission';
+614        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+615        PROC FREQ data=pregadmitallyears;
+616        	TABLES Visit_Year;
+617        	TITLE 'Pregnancy-related ED visits ending in admission';
+618        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+619
+620        /*Age group at admission*/
+621        PROC FREQ data=admittedallyears;
+622        	TABLES Age_Group;
+623        	TITLE 'Age for all WRA Admissions 2016-2021';
+624        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+625        PROC FREQ data=pregadmitallyears;
+626        	TABLES Age_Group;
+627        	TITLE 'Age for all Pregnancy-Related Admissions 2016-2021';
+628        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+629
+630        /*Race at admission*/
+631        PROC FREQ data=admittedallyears;
+632        	TABLES Race_Nounknowns;
+633        	TITLE 'Race for all WRA Admissions 2016-2021';
+634        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+635        PROC FREQ data=pregadmitallyears;
+636        	TABLES Race_Nounknowns;
+637        	TITLE 'Race for all Pregnancy-Related Admissions 2016-2021';
+638        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+639
+640        /*Ethnicity at admission*/
+641        PROC FREQ data=admittedallyears;
+642        	TABLES Ethnicity_Nounknowns;
+643        	TITLE 'Ethnicity for all WRA Admissions 2016-2021';
+644        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+645        PROC FREQ data=pregadmitallyears;
+646        	TABLES Ethnicity_Nounknowns;
+647        	TITLE 'Ethnicity for all Pregnancy-Related Admissions 2016-2021';
+648        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+649
+650        /*County at admission*/
+651        PROC FREQ data=admittedallyears;
+652        	TABLES County_Type;
+653        	TITLE 'County for all WRA Admissions 2016-2021';
+654        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+655        PROC FREQ data=pregadmitallyears;
+656        	TABLES County_Type;
+657        	TITLE 'County for all Pregnancy-Related Admissions 2016-2021';
+658        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+659
+660        /*Payer at admission*/
+661        PROC FREQ data=admittedallyears;
+662        	TABLES Insurance_NoUnknowns;
+663        	TITLE 'Payer for all WRA Admissions 2016-2021';
+664        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+665        PROC FREQ data=pregadmitallyears;
+666        	TABLES Insurance_NoUnknowns;
+667        	TITLE 'Payer for all Pregnancy-Related Admissions 2016-2021';
+668        	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+669
+670
+671
+672        %LET _CLIENTTASKLABEL=;
+673        %LET _CLIENTPROCESSFLOWNAME=;
+674        %LET _CLIENTPROJECTPATH=;
+675        %LET _CLIENTPROJECTPATHHOST=;
+676        %LET _CLIENTPROJECTNAME=;
+677        %LET _SASPROGRAMFILE=;
+678        %LET _SASPROGRAMFILEHOST=;
+679
+680        ;*';*";*/;quit;run;
+681        ODS _ALL_ CLOSE;

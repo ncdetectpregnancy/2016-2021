@@ -1,0 +1,438 @@
+                                  2016-2021 Visits for WRA - Checking for blank values                                 1
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                16       16.67            16        16.67
+                            2017                16       16.67            32        33.33
+                            2018                16       16.67            48        50.00
+                            2019                16       16.67            64        66.67
+                            2020                16       16.67            80        83.33
+                            2021                16       16.67            96       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years          19       19.79            19        19.79
+                            20-24 years          20       20.83            39        40.63
+                            25-29 years          19       19.79            58        60.42
+                            30-34 years          19       19.79            77        80.21
+                            35-39 years          19       19.79            96       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                    14       14.58            14        14.58
+                     Asian & Pacific Islander           14       14.58            28        29.17
+                     Black or African American          28       29.17            56        58.33
+                     Other                              13       13.54            69        71.88
+                     White                              27       28.13            96       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                 16       16.67            16        16.67
+                      Not of Hispanic Origin          80       83.33            96       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                39       40.63            39        40.63
+                            Suburban             19       19.79            58        60.42
+                            Urban                38       39.58            96       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Medicaid                               40       41.67            40        41.67
+                   Non-Medicaid Government Payer          14       14.58            54        56.25
+                   Other                                  14       14.58            68        70.83
+                   Private                                14       14.58            82        85.42
+                   Self-pay                               14       14.58            96       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                  Admitted                                26       27.08            26        27.08
+                  Died                                    10       10.42            36        37.50
+                  Discharged                              31       32.29            67        69.79
+                  Left AMA or Without Being Seen          11       11.46            78        81.25
+                  Observation                             10       10.42            88        91.67
+                  Transfer to Another Hospital             8        8.33            96       100.00
+
+                           2016-2021 Pregnancy-Associated Visits - Checking for blank values                           2
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                 7       18.42             7        18.42
+                            2017                 9       23.68            16        42.11
+                            2018                 6       15.79            22        57.89
+                            2019                 8       21.05            30        78.95
+                            2020                 4       10.53            34        89.47
+                            2021                 4       10.53            38       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           7       18.42             7        18.42
+                            20-24 years           6       15.79            13        34.21
+                            25-29 years           9       23.68            22        57.89
+                            30-34 years           8       21.05            30        78.95
+                            35-39 years           8       21.05            38       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                     6       15.79             6        15.79
+                     Asian & Pacific Islander            4       10.53            10        26.32
+                     Black or African American          12       31.58            22        57.89
+                     Other                               6       15.79            28        73.68
+                     White                              10       26.32            38       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  6       15.79             6        15.79
+                      Not of Hispanic Origin          32       84.21            38       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                14       36.84            14        36.84
+                            Suburban             12       31.58            26        68.42
+                            Urban                12       31.58            38       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Medicaid                               17       44.74            17        44.74
+                   Non-Medicaid Government Payer           5       13.16            22        57.89
+                   Other                                   7       18.42            29        76.32
+                   Private                                 4       10.53            33        86.84
+                   Self-pay                                5       13.16            38       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                  Admitted                                 8       21.05             8        21.05
+                  Died                                     2        5.26            10        26.32
+                  Discharged                              15       39.47            25        65.79
+                  Left AMA or Without Being Seen           5       13.16            30        78.95
+                  Observation                              6       15.79            36        94.74
+                  Transfer to Another Hospital             2        5.26            38       100.00
+
+                       Adjusted Odds Ratios for an ED Visit being pregnancy-associated 2016-2021                       3
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information               
+
+                                    Data Set                   WORK.NCALLYEARS     
+                                    Response Variable          Pregnancy_Associated
+                                    Number of Response Levels  2                   
+                                    Model                      binary logit        
+                                    Optimization Technique     Fisher's scoring    
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                    Response Profile                  
+                                   Probability modeled is Pregnancy_Associated='Yes'  
+
+                                  Ordered Value  Pregnancy_Associated  Total Frequency
+                                  -------------  --------------------  ---------------
+                                              1  Yes                                38
+                                              2  No                                 58
+
+                                                Class Level Information                                     
+
+                                                                            Design Variables
+           Class                 Value                                                                      
+           --------------------  -------------------------  --------  --------  --------  --------  --------
+           Visit_Year            2016                             -1        -1        -1        -1        -1
+                                 2017                              1         0         0         0         0
+                                 2018                              0         1         0         0         0
+                                 2019                              0         0         1         0         0
+                                 2020                              0         0         0         1         0
+                                 2021                              0         0         0         0         1
+           Age_Group             15-19 years                       1         0         0         0          
+                                 20-24 years                      -1        -1        -1        -1          
+                                 25-29 years                       0         1         0         0          
+                                 30-34 years                       0         0         1         0          
+                                 35-39 years                       0         0         0         1          
+           Race_Nounknowns       American Indian                   1         0         0         0          
+                                 Asian & Pacific Islander          0         1         0         0          
+                                 Black or African American         0         0         1         0          
+                                 Other                             0         0         0         1          
+                                 White                            -1        -1        -1        -1          
+           Ethnicity_Nounknowns  Hispanic Origin                   1                                        
+                                 Not of Hispanic Origin           -1                                        
+           County_Type           Rural                             1         0                              
+                                 Suburban                          0         1                              
+                                 Urban                            -1        -1                              
+           Insurance_NoUnknowns  Medicaid                          1                                        
+                                 Non-Medicaid                     -1                                        
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               130.887                   147.807
+                                  SC                133.451                   191.401
+                                  -2 Log L          128.887                   113.807
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     15.0799        16      0.5188
+                                   Score                14.3115        16      0.5755
+                                   Wald                 11.8273        16      0.7558
+
+                                              Type 3 Analysis of Effects                 
+
+                              Effect                      DF  Wald Chi-Square  Pr > ChiSq
+                              --------------------  --------  ---------------  ----------
+                              Visit_Year                   5           6.5323      0.2578
+                              Age_Group                    4           1.1312      0.8893
+                              Race_Nounknowns              4           1.0787      0.8976
+                              Ethnicity_Nounknowns         0           0.0000           .
+                              County_Type                  2           5.6530      0.0592
+                              Insurance_NoUnknowns         1           0.0743      0.7852
+
+                                        Analysis of Maximum Likelihood Estimates                                    
+
+    Parameter                                              DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+    --------------------  -------------------------  --------  --------  --------------  ---------------  ----------
+    Intercept                                               1   -0.2630          0.2579           1.0404      0.3077
+    Visit_Year            2017                              1    0.8695          0.5074           2.9362      0.0866
+    Visit_Year            2018                              1   -0.0988          0.5139           0.0370      0.8475
+    Visit_Year            2019                              1    0.5142          0.4928           1.0886      0.2968
+    Visit_Year            2020                              1   -0.7655          0.5523           1.9212      0.1657
+    Visit_Year            2021                              1   -0.7470          0.5412           1.9049      0.1675
+    Age_Group             15-19 years                       1   -0.0898          0.4579           0.0385      0.8444
+    Age_Group             25-29 years                       1    0.1497          0.4878           0.0941      0.7590
+    Age_Group             30-34 years                       1    0.2262          0.4660           0.2356      0.6274
+    Age_Group             35-39 years                       1    0.1656          0.4674           0.1255      0.7231
+    Race_Nounknowns       American Indian                   1    0.3077          0.5727           0.2886      0.5911
+    Race_Nounknowns       Asian & Pacific Islander          1   -0.5736          0.5680           1.0199      0.3125
+    Race_Nounknowns       Black or African American         1    0.0941          0.4185           0.0505      0.8221
+    Race_Nounknowns       Other                             1    0.2263          0.5682           0.1587      0.6904
+    Ethnicity_Nounknowns  Hispanic Origin                   0         0               .                .           .
+    County_Type           Rural                             1   -0.3224          0.3232           0.9949      0.3185
+    County_Type           Suburban                          1    0.9476          0.4048           5.4804      0.0192
+    Insurance_NoUnknowns  Medicaid                          1    0.0731          0.2684           0.0743      0.7852
+
+                                                  Odds Ratio Estimates                                           
+
+                                                                                       95% Wald Confidence Limits
+       Effect                                                          Point Estimate                            
+       --------------------------------------------------------------  --------------  ------------  ------------
+       Visit_Year 2017 vs 2016                                                  1.900         0.420         8.583
+       Visit_Year 2018 vs 2016                                                  0.721         0.157         3.317
+       Visit_Year 2019 vs 2016                                                  1.332         0.300         5.903
+       Visit_Year 2020 vs 2016                                                  0.370         0.075         1.837
+       Visit_Year 2021 vs 2016                                                  0.377         0.078         1.831
+       Age_Group 15-19 years vs 20-24 years                                     1.436         0.323         6.382
+       Age_Group 25-29 years vs 20-24 years                                     1.824         0.396         8.416
+       Age_Group 30-34 years vs 20-24 years                                     1.970         0.452         8.583
+       Age_Group 35-39 years vs 20-24 years                                     1.854         0.433         7.938
+       Race_Nounknowns American Indian vs White                                 1.436         0.279         7.382
+       Race_Nounknowns Asian & Pacific Islander vs White                        0.595         0.134         2.646
+       Race_Nounknowns Black or African American vs White                       1.160         0.335         4.022
+       Race_Nounknowns Other vs White                                           1.324         0.256         6.855
+       Ethnicity_Nounknowns Hispanic Origin vs Not of Hispanic Origin           1.000         1.000         1.000
+       County_Type Rural vs Urban                                               1.354         0.478         3.837
+       County_Type Suburban vs Urban                                            4.820         1.274        18.232
+       Insurance_NoUnknowns Medicaid vs Non-Medicaid                            1.158         0.404         3.314
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      74.5  Somers' D     0.492
+                             Percent Discordant      25.3  Gamma         0.493
+                             Percent Tied             0.3  Tau-a         0.238
+                             Pairs                   2204  c             0.746
+
+
+                                        2017-2020 Disposition All Visits for WRA                                       4
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Dispo_Admit    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            No                   62       64.58            62        64.58
+                            Yes                  34       35.42            96       100.00
+
+                                         2016-2021 Modeling Admissions from ED    06:17 Saturday, December 5, 2026     5
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.NCALLYEARS 
+                                      Response Variable          Dispo_Admit     
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                   Response Profile              
+                                       Probability modeled is Dispo_Admit='Yes'  
+
+                                      Ordered Value  Dispo_Admit  Total Frequency
+                                      -------------  -----------  ---------------
+                                                  1  Yes                       34
+                                                  2  No                        62
+
+                                                Class Level Information                                       
+
+                                                                              Design Variables
+         Class                 Value                                                                          
+         --------------------  -----------------------------  --------  --------  --------  --------  --------
+         Visit_Year            2016                                 -1        -1        -1        -1        -1
+                               2017                                  1         0         0         0         0
+                               2018                                  0         1         0         0         0
+                               2019                                  0         0         1         0         0
+                               2020                                  0         0         0         1         0
+                               2021                                  0         0         0         0         1
+         Age_Group             15-19 years                           1         0         0         0          
+                               20-24 years                          -1        -1        -1        -1          
+                               25-29 years                           0         1         0         0          
+                               30-34 years                           0         0         1         0          
+                               35-39 years                           0         0         0         1          
+         Race_Nounknowns       American Indian                       1         0         0         0          
+                               Asian & Pacific Islander              0         1         0         0          
+                               Black or African American             0         0         1         0          
+                               Other                                 0         0         0         1          
+                               White                                -1        -1        -1        -1          
+         Ethnicity_Nounknowns  Hispanic Origin                       1                                        
+                               Not of Hispanic Origin               -1                                        
+         County_Type           Rural                                 1         0                              
+                               Suburban                              0         1                              
+                               Urban                                -1        -1                              
+         Insurance_logreg      Medicaid                             -1        -1        -1        -1          
+                               Non-Medicaid Government Payer         1         0         0         0          
+                               Other                                 0         1         0         0          
+                               Private                               0         0         1         0          
+                               Self-pay                              0         0         0         1          
+         Pregnancy_Associated  No                                   -1                                        
+                               Yes                                   1                                        
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               126.798                   139.594
+                                  SC                129.362                   193.445
+                                  -2 Log L          124.798                    97.594
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     27.2039        20      0.1296
+                                   Score                23.0513        20      0.2863
+                                   Wald                 16.0537        20      0.7133
+
+                                              Type 3 Analysis of Effects                 
+
+                              Effect                      DF  Wald Chi-Square  Pr > ChiSq
+                              --------------------  --------  ---------------  ----------
+                              Visit_Year                   5           1.8332      0.8717
+                              Age_Group                    4           3.2326      0.5197
+                              Race_Nounknowns              4           2.2719      0.6859
+                              Ethnicity_Nounknowns         0           0.0000           .
+                              County_Type                  2           6.9407      0.0311
+                              Insurance_logreg             4           7.5599      0.1091
+                              Pregnancy_Associated         1           0.1047      0.7462
+
+                                        Analysis of Maximum Likelihood Estimates                                      
+
+  Parameter                                                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+  --------------------  -----------------------------  --------  --------  --------------  ---------------  ----------
+  Intercept                                                   1   -1.0513          0.4397           5.7171      0.0168
+  Visit_Year            2017                                  1   -0.3534          0.6110           0.3346      0.5629
+  Visit_Year            2018                                  1    0.6531          0.5738           1.2955      0.2550
+  Visit_Year            2019                                  1    0.1091          0.5812           0.0353      0.8510
+  Visit_Year            2020                                  1    0.1226          0.5626           0.0475      0.8275
+  Visit_Year            2021                                  1   -0.2805          0.5929           0.2238      0.6361
+  Age_Group             15-19 years                           1   -0.3935          0.5313           0.5484      0.4590
+  Age_Group             25-29 years                           1   -0.1001          0.5535           0.0327      0.8564
+  Age_Group             30-34 years                           1    0.1402          0.5280           0.0705      0.7906
+  Age_Group             35-39 years                           1   -0.5387          0.5618           0.9194      0.3376
+  Race_Nounknowns       American Indian                       1    0.1661          0.6235           0.0709      0.7900
+  Race_Nounknowns       Asian & Pacific Islander              1   -0.2486          0.6547           0.1443      0.7041
+  Race_Nounknowns       Black or African American             1   -0.0817          0.5052           0.0262      0.8715
+  Race_Nounknowns       Other                                 1    0.8780          0.6851           1.6422      0.2000
+  Ethnicity_Nounknowns  Hispanic Origin                       0         0               .                .           .
+  County_Type           Rural                                 1    0.8266          0.4726           3.0587      0.0803
+  County_Type           Suburban                              1   -2.0762          0.8120           6.5376      0.0106
+  Insurance_logreg      Non-Medicaid Government Payer         1    1.6542          0.6374           6.7345      0.0095
+  Insurance_logreg      Other                                 1   -0.6890          0.6671           1.0667      0.3017
+  Insurance_logreg      Private                               1    0.1976          0.6189           0.1019      0.7496
+  Insurance_logreg      Self-pay                              1   -0.4177          0.5975           0.4886      0.4845
+  Pregnancy_Associated  Yes                                   1   -0.0939          0.2901           0.1047      0.7462
+
+                                                  Odds Ratio Estimates                                           
+
+                                                                                       95% Wald Confidence Limits
+       Effect                                                          Point Estimate                            
+       --------------------------------------------------------------  --------------  ------------  ------------
+       Visit_Year 2017 vs 2016                                                  0.902         0.149         5.462
+       Visit_Year 2018 vs 2016                                                  2.469         0.428        14.262
+       Visit_Year 2019 vs 2016                                                  1.433         0.251         8.181
+       Visit_Year 2020 vs 2016                                                  1.453         0.255         8.265
+       Visit_Year 2021 vs 2016                                                  0.971         0.161         5.868
+       Age_Group 15-19 years vs 20-24 years                                     0.277         0.051         1.500
+       Age_Group 25-29 years vs 20-24 years                                     0.371         0.067         2.047
+       Age_Group 30-34 years vs 20-24 years                                     0.472         0.098         2.267
+       Age_Group 35-39 years vs 20-24 years                                     0.239         0.043         1.333
+       Race_Nounknowns American Indian vs White                                 2.410         0.363        16.003
+       Race_Nounknowns Asian & Pacific Islander vs White                        1.592         0.302         8.397
+       Race_Nounknowns Black or African American vs White                       1.881         0.387         9.152
+       Race_Nounknowns Other vs White                                           4.912         0.610        39.567
+       Ethnicity_Nounknowns Hispanic Origin vs Not of Hispanic Origin           1.000         1.000         1.000
+       County_Type Rural vs Urban                                               0.655         0.229         1.872
+       County_Type Suburban vs Urban                                            0.036         0.003         0.427
+       Insurance_logreg Non-Medicaid Government Payer vs Medicaid              11.016         1.729        70.190
+       Insurance_logreg Other vs Medicaid                                       1.058         0.192         5.828
+       Insurance_logreg Private vs Medicaid                                     2.567         0.443        14.869
+       Insurance_logreg Self-pay vs Medicaid                                    1.388         0.242         7.939
+       Pregnancy_Associated Yes vs No                                           0.829         0.266         2.584
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      78.5  Somers' D     0.571
+                             Percent Discordant      21.4  Gamma         0.571
+                             Percent Tied             0.0  Tau-a         0.264
+                             Pairs                   2108  c             0.785
+
+
+                                Pregnancy-Associated ED Visits by Visit Insurance Payer                                6
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Medicaid                      17       44.74            17        44.74
+                       Non-Medicaid                  21       55.26            38       100.00

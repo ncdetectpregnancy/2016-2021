@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-05T06:17:39.374100Z",
+  "_captured_run_id": "r_9146d881c3db4b5abbc507467999a89d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC FREQ statement used.",
+    "NOTE: PROC MEANS"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

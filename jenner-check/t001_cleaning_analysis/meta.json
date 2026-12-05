@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cleaning_analysis",
+  "source_file": "2. Cleaning & Analysis.sas",
+  "source_blob_sha": "06333bd923065f99413569923ab0903ea6e42846",
+  "source_commit": "0505ba645e70bd5186a1735c0fd74e02b3f3145c",
+  "notes": "Recode steps, per-year splits, PROC MEANS and PROC FREQ tables. Mock 96-row NC DETECT extract in autoexec.sas; the three Z:\\ LIBNAME paths point at the bundle folder."
+}
