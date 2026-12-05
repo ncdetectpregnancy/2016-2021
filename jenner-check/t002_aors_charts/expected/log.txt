@@ -1,0 +1,608 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* mock stand-in for the cleaned NC DETECT datasets that script 2 leaves in WORK */
+3          proc format;
+4          	value Pregnancy_Associatedf 0="No" 1="Yes";
+5          run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT Pregnancy_Associatedf defined (2 ranges).
+6          data ncallyears;
+7          	length Visit_Year $ 4 Age_Group $ 11 Race_Nounknowns $ 30 Ethnicity_Nounknowns $ 24
+8          		Insurance_NoUnknowns $ 30 Insurance_logreg $ 30 Dispo_Simple $ 40 County_Type $ 8;
+9          	x = 12345;
+10         	do i = 1 to 96;
+11         		x = mod(x * 1103515245 + 12345, 2147483648); u1 = x / 2147483648;
+12         		x = mod(x * 1103515245 + 12345, 2147483648); u2 = x / 2147483648;
+13         		x = mod(x * 1103515245 + 12345, 2147483648); u3 = x / 2147483648;
+14         		Visit_Year = put(2016 + mod(i * 5, 6), 4.);
+15         		a = mod(i * 7 + floor(i / 5), 6);
+16         		Age_Group = scan('15-19 years|20-24 years|25-29 years|30-34 years|35-39 years|40-44 years', a + 1, '|');
+17         		Race_Nounknowns = scan('White|Black or African American|Asian & Pacific Islander|Other|White|American Indian|Black or African American', mod(i * 3 + floor(i / 4), 7) + 1, '|');
+18         		Ethnicity_Nounknowns = scan('Not of Hispanic Origin|Hispanic Origin|Not of Hispanic Origin|Not of Hispanic Origin', mod(i * 11 + floor(i / 3), 4) + 1, '|');
+19         		County_Type = scan('Urban|Rural|Urban|Suburban|Rural', mod(i * 13 + floor(i / 6), 5) + 1, '|');
+20         		k = mod(i * 17 + floor(i / 7), 6);
+21         		Insurance_logreg = scan('Medicaid|Private|Self-pay|Non-Medicaid Government Payer|Other|Medicaid', k + 1, '|');
+22         		if Insurance_logreg = 'Medicaid' then Insurance_NoUnknowns = 'Medicaid';
+23         		else Insurance_NoUnknowns = 'Non-Medicaid';
+24         		Dispo_Simple = scan('Discharged|Admitted|Discharged|Observation|Transfer to Another Hospital|Left AMA or Without Being Seen|Discharged|Admitted|Died', floor(u1 * 9) + 1, '|');
+25         		Pregnancy_Associated = (u2 < 0.4);
+26         		output;
+27         	end;
+28         	drop i a k x u1 u2 u3;
+29         	format Pregnancy_Associated Pregnancy_Associatedf.;
+30         run;
+NOTE: DATA WORK.NCALLYEARS
+
+
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31         data pregallyears;
+32         	set ncallyears;
+33         	if Pregnancy_Associated = 1;
+34         run;
+NOTE: DATA WORK.PREGALLYEARS
+
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS has 38 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+35         data pregNot2016;
+36         	set pregallyears;
+37         	if Visit_Year > 2016;
+38         run;
+NOTE: DATA WORK.PREGNOT2016
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      37:5
+
+NOTE: There were 38 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGNOT2016 has 31 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+39
+40         /*   START OF NODE: 3. AORs and charts   */
+41         %LET _CLIENTTASKLABEL='3. AORs and charts';
+42         %LET _CLIENTPROCESSFLOWNAME='Process Flow';
+43         %LET _CLIENTPROJECTPATH='Z:\NC DETECT\NC DETECT 2022.egp';
+44         %LET _CLIENTPROJECTPATHHOST='UNC-PF2BDXGN';
+45         %LET _CLIENTPROJECTNAME='NC DETECT 2022.egp';
+46         %LET _SASPROGRAMFILE='';
+47         %LET _SASPROGRAMFILEHOST='';
+48
+49         PROC FREQ data=ncallyears; /*TABLES with missing values included in percentages*/
+50         	TABLES Visit_Year / Missing;
+51         	TABLES Age_Group / Missing;
+52         	TABLES Race_Nounknowns / Missing;
+53         	TABLES Ethnicity_Nounknowns / Missing;
+54         	TABLES County_Type / Missing;
+55         /*	TABLES Insurance_NoUnknowns / Missing;*/
+56         	TABLES Insurance_logreg / Missing;
+57         	TABLES Dispo_Simple / Missing;
+58         	TITLE "2016-2021 Visits for WRA - Checking for blank values";
+59         	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+60         PROC FREQ data=pregallyears;
+61         	TABLES Visit_Year / Missing;
+62         	TABLES Age_Group / Missing;
+63         	TABLES Race_Nounknowns / Missing;
+64         	TABLES Ethnicity_Nounknowns / Missing;
+65         	TABLES County_Type / Missing;
+66         /*	TABLES Insurance_NoUnknowns / Missing;*/
+67         	TABLES Insurance_logreg / Missing;
+68         	TABLES Dispo_Simple / Missing;
+69         	TITLE '2016-2021 Pregnancy-Associated Visits - Checking for blank values';
+70         	RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+71
+72         /*ADJUSTED ODDS RATIOS*/
+73
+74         ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+75         /*odds that an ED Visit will be pregnancy-associated (outcome = pregnancy, exposures are the covariates)*/
+76         PROC LOGISTIC data=ncAllYears descending plots(only)=oddsratio (type=horizontalstat);/*Logistic regression with Year covariate, excludes 2016*/
+77         	CLASS Visit_Year(REF='2016') Age_Group(REF="20-24 years") Race_Nounknowns Ethnicity_Nounknowns County_Type Insurance_NoUnknowns(REF="Non-Medicaid");
+78         	MODEL Pregnancy_Associated = Visit_Year Age_Group Race_Nounknowns Ethnicity_Nounknowns County_Type Insurance_NoUnknowns;
+79         	TITLE 'Adjusted Odds Ratios for an ED Visit being pregnancy-associated 2016-2021';
+80         	RUN;
+NOTE: PROC LOGISTIC data=WORK.NCALLYEARS
+
+NOTE: ODS plot written: ./ods_output/logistic_orplot.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+81
+82         ods graphics off;
+NOTE: ODS Graphics is OFF.
+83
+84         /*The odds that an ED Visit will result in admission based on whether pregnancy related*/
+85         /*Create admission yes/no variable*/
+86         DATA ncAllYears;
+87             SET ncAllYears;
+88         	LENGTH Dispo_Admit $ 4;
+89         	IF Dispo_Simple = 'Admitted' THEN Dispo_Admit = 'Yes';
+90         	ELSE IF Dispo_Simple = 'Transfer to Another Hospital' THEN Dispo_Admit = 'Yes';
+91         	ELSE IF (Dispo_Simple ~= 'Admitted' OR 'Transfer to Another Hospital')  THEN Dispo_Admit = 'No';
+92         	RUN;
+NOTE: DATA WORK.NCALLYEARS
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2021 Age_Group=20-24 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Left AMA or Without Being Seen County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=1
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2020 Age_Group=25-29 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other Dispo_Simple=Died
+County_Type=Rural Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=2
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2016 Age_Group=20-24 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=6
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2019 Age_Group=35-39 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other
+Dispo_Simple=Discharged County_Type=Suburban Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=9
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2016 Age_Group=25-29 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Private Dispo_Simple=Discharged County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=12
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2021 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died County_Type=Rural Pregnancy_Associated=No
+Dispo_Admit=No _ERROR_=1 _N_=13
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2020 Age_Group=35-39 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=14
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2017 Age_Group=25-29 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid
+Insurance_logreg=Non-Medicaid Government Payer Dispo_Simple=Left AMA or Without Being Seen County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=17
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2016 Age_Group=30-34 years Race_Nounknowns=Asian & Pacific Islander
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Self-pay
+Dispo_Simple=Observation County_Type=Urban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=18
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2021 Age_Group=35-39 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Private Dispo_Simple=Observation County_Type=Urban
+Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=19
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2020 Age_Group=15-19 years Race_Nounknowns=Asian & Pacific Islander
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died
+County_Type=Suburban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=20
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2019 Age_Group=20-24 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=21
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2018 Age_Group=25-29 years Race_Nounknowns=Black or African American Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=22
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2017 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other Dispo_Simple=Observation County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=23
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2021 Age_Group=15-19 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Self-pay Dispo_Simple=Left AMA or Without Being Seen
+County_Type=Rural Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=25
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2019 Age_Group=25-29 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Left AMA or Without Being Seen County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=27
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2018 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died County_Type=Suburban Pregnancy_Associated=Yes
+Dispo_Admit=No _ERROR_=1 _N_=28
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2017 Age_Group=35-39 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died County_Type=Rural Pregnancy_Associated=No
+Dispo_Admit=No _ERROR_=1 _N_=29
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+Visit_Year=2016 Age_Group=15-19 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other
+Dispo_Simple=Left AMA or Without Being Seen County_Type=Urban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=30
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 91 column 41.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+Visit_Year=2017 Age_Group=15-19 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid
+Dispo_Simple=Discharged County_Type=Urban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=35
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS has 96 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+93         	PROC FREQ data=ncAllYears;
+94         		TABLES Dispo_Admit;
+95         		TITLE '2017-2020 Disposition All Visits for WRA';
+96         		RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+97         DATA ncallyears_admit;
+98             SET ncallyears;
+99         	LENGTH Dispo_Admit $ 4;
+100        	IF Dispo_Simple = 'Admitted' THEN Dispo_Admit = 'Yes';
+101        	ELSE IF Dispo_Simple = 'Transfer to Another Hospital' THEN Dispo_Admit = 'Yes';
+102        	ELSE IF (Dispo_Simple ~= 'Admitted' OR 'Transfer to Another Hospital')  THEN Dispo_Admit = 'No';
+103        	RUN;
+NOTE: DATA WORK.NCALLYEARS_ADMIT
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2021 Age_Group=20-24 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Left AMA or Without Being Seen County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=1
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2020 Age_Group=25-29 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other Dispo_Simple=Died
+County_Type=Rural Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=2
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2016 Age_Group=20-24 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=6
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2019 Age_Group=35-39 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other
+Dispo_Simple=Discharged County_Type=Suburban Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=9
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2016 Age_Group=25-29 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Private Dispo_Simple=Discharged County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=12
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2021 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died County_Type=Rural Pregnancy_Associated=No
+Dispo_Admit=No _ERROR_=1 _N_=13
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2020 Age_Group=35-39 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=14
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2017 Age_Group=25-29 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid
+Insurance_logreg=Non-Medicaid Government Payer Dispo_Simple=Left AMA or Without Being Seen County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=17
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2016 Age_Group=30-34 years Race_Nounknowns=Asian & Pacific Islander
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Self-pay
+Dispo_Simple=Observation County_Type=Urban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=18
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2021 Age_Group=35-39 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Private Dispo_Simple=Observation County_Type=Urban
+Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=19
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2020 Age_Group=15-19 years Race_Nounknowns=Asian & Pacific Islander
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died
+County_Type=Suburban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=20
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2019 Age_Group=20-24 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=21
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2018 Age_Group=25-29 years Race_Nounknowns=Black or African American Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=22
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2017 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other Dispo_Simple=Observation County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=23
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2021 Age_Group=15-19 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Self-pay Dispo_Simple=Left AMA or Without Being Seen
+County_Type=Rural Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=25
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2019 Age_Group=25-29 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Left AMA or Without Being Seen County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=27
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2018 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died County_Type=Suburban Pregnancy_Associated=Yes
+Dispo_Admit=No _ERROR_=1 _N_=28
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2017 Age_Group=35-39 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died County_Type=Rural Pregnancy_Associated=No
+Dispo_Admit=No _ERROR_=1 _N_=29
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+Visit_Year=2016 Age_Group=15-19 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other
+Dispo_Simple=Left AMA or Without Being Seen County_Type=Urban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=30
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 102 column 41.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+Visit_Year=2017 Age_Group=15-19 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid
+Dispo_Simple=Discharged County_Type=Urban Pregnancy_Associated=No Dispo_Admit=No _ERROR_=1 _N_=35
+
+NOTE: There were 96 observations read from the data set WORK.NCALLYEARS.
+NOTE: The data set WORK.NCALLYEARS_ADMIT has 96 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+104        DATA pregallyears_admit;
+105            SET pregallyears;
+106        	LENGTH Dispo_Admit $ 4;
+107        	IF Dispo_Simple = 'Admitted' THEN Dispo_Admit = 'Yes';
+108        	ELSE IF Dispo_Simple = 'Transfer to Another Hospital' THEN Dispo_Admit = 'Yes';
+109        	ELSE IF (Dispo_Simple ~= 'Admitted' OR 'Transfer to Another Hospital')  THEN Dispo_Admit = 'No';
+110        	RUN;
+NOTE: DATA WORK.PREGALLYEARS_ADMIT
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2021 Age_Group=20-24 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Left AMA or Without Being Seen County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=1
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2016 Age_Group=20-24 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=3
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2019 Age_Group=35-39 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other
+Dispo_Simple=Discharged County_Type=Suburban Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=4
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2016 Age_Group=25-29 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Private Dispo_Simple=Discharged County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=6
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2017 Age_Group=25-29 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid
+Insurance_logreg=Non-Medicaid Government Payer Dispo_Simple=Left AMA or Without Being Seen County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=8
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2019 Age_Group=20-24 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=9
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2018 Age_Group=25-29 years Race_Nounknowns=Black or African American Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=10
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2017 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other Dispo_Simple=Observation County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=11
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2019 Age_Group=25-29 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Left AMA or Without Being Seen County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=12
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2018 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Died County_Type=Suburban Pregnancy_Associated=Yes
+Dispo_Admit=No _ERROR_=1 _N_=13
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2019 Age_Group=35-39 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Self-pay Dispo_Simple=Discharged County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=14
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2016 Age_Group=25-29 years Race_Nounknowns=Other Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=15
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2019 Age_Group=15-19 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid
+Insurance_logreg=Non-Medicaid Government Payer Dispo_Simple=Discharged County_Type=Urban Pregnancy_Associated=Yes
+Dispo_Admit=No _ERROR_=1 _N_=16
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2016 Age_Group=30-34 years Race_Nounknowns=Asian & Pacific Islander
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid
+Dispo_Simple=Observation County_Type=Urban Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=17
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2017 Age_Group=30-34 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Self-pay Dispo_Simple=Observation County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=20
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2016 Age_Group=35-39 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Private Dispo_Simple=Observation County_Type=Rural
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=21
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2018 Age_Group=30-34 years Race_Nounknowns=Black or African American Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other Dispo_Simple=Discharged County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=23
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2018 Age_Group=35-39 years Race_Nounknowns=American Indian Ethnicity_Nounknowns=Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Discharged County_Type=Urban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=25
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+Visit_Year=2017 Age_Group=15-19 years Race_Nounknowns=Black or African American
+Ethnicity_Nounknowns=Not of Hispanic Origin Insurance_NoUnknowns=Non-Medicaid Insurance_logreg=Other
+Dispo_Simple=Discharged County_Type=Urban Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=26
+NOTE: Invalid numeric data, 'Transfer to Another Hospital' , at line 109 column 41.
+WARNING: Limit set by ERRORS= option reached.  Further errors of this type will not be printed.
+Visit_Year=2019 Age_Group=35-39 years Race_Nounknowns=White Ethnicity_Nounknowns=Not of Hispanic Origin
+Insurance_NoUnknowns=Medicaid Insurance_logreg=Medicaid Dispo_Simple=Left AMA or Without Being Seen County_Type=Suburban
+Pregnancy_Associated=Yes Dispo_Admit=No _ERROR_=1 _N_=27
+
+NOTE: There were 38 observations read from the data set WORK.PREGALLYEARS.
+NOTE: The data set WORK.PREGALLYEARS_ADMIT has 38 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112        /*Analyze the odds that an admission would be pregnancy-associated
+113        	outcome - admission or not
+114        	exposure - pregnancy-associated or not
+115        	covariates - all the other things that were independently associated (so maybe not visit year)*/
+116        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+117
+118        PROC LOGISTIC data=ncAllYears descending plots(only)=oddsratio;/*Logistic regression for odds that an admission is pregnancy-related, excludes 2016*/
+119        	CLASS Visit_Year(REF='2016') Age_Group(REF="20-24 years") Race_Nounknowns Ethnicity_Nounknowns County_Type Insurance_logreg(REF="Medicaid") Pregnancy_Associated (REF='No');
+120        	MODEL Dispo_Admit = Visit_Year Age_Group Race_Nounknowns Ethnicity_Nounknowns County_Type Insurance_logreg Pregnancy_Associated;
+121        	TITLE "2016-2021 Modeling Admissions from ED";
+122        	RUN;
+NOTE: PROC LOGISTIC data=WORK.NCALLYEARS
+
+NOTE: ODS plot written: ./ods_output/logistic_orplot1.svg
+NOTE: PROC LOGISTIC ODS Graphics generated.
+123
+124        ods graphics off;
+NOTE: ODS Graphics is OFF.
+125
+126        /*the rest of this doesn't have to be in the code I publish
+127        C
+128        H
+129        A
+130        R
+131        T
+132        S
+133        */
+134        PROC SGPLOT data = pregallyears pctlevel=graph noautolegend;
+135        	vbar Age_Group / stat=freq;
+136        	TITLE "Pregnancy-Associated ED Visits by Age Group";
+137        	xaxis label='Age Group';
+138        	yaxis grid;
+139        	RUN;
+NOTE: PROC SGPLOT data=WORK.PREGALLYEARS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+140        	PROC SGPLOT data = pregNot2016 pctlevel=graph noautolegend;
+141        	vbar Race_NoUnknowns / stat=percent group=Pregnancy_Associated;
+142        	TITLE "Pregnancy-Associated ED Visits by Race (excluding 2016)";
+143        	LABEL Race_NoUnknowns='Patient Race';
+144        	RUN;
+NOTE: PROC SGPLOT data=WORK.PREGNOT2016
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+145        	PROC SGPLOT data = pregNot2016 pctlevel=graph noautolegend;
+146        	vbar Ethnicity_NoUnknowns / stat=percent group=Pregnancy_Associated;
+147        	TITLE "Pregnancy-Associated ED Visits by Ethnicity (excluding 2016)";
+148        	LABEL Ethnicity_NoUnknowns='Patient Ethnicity';
+149        	RUN;
+NOTE: PROC SGPLOT data=WORK.PREGNOT2016
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+150        	PROC SGPLOT data = pregallyears pctlevel=graph noautolegend;
+151        	vbar County_Type / stat=percent group=Pregnancy_Associated;
+152        	TITLE "Pregnancy-Associated ED Visits by County Type";
+153        	LABEL County_Type='Patient County of Residence';
+154        	RUN;
+NOTE: PROC SGPLOT data=WORK.PREGALLYEARS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+155        	PROC SGPLOT data = pregallyears_admit pctlevel=graph noautolegend;
+156        	vbar Dispo_Simple / stat=percent group=Pregnancy_Associated;
+157        	TITLE "Pregnancy-Associated ED Visit Disposition";
+158        	LABEL Dispo_Simple='Disposition';
+159        	RUN;
+NOTE: PROC SGPLOT data=WORK.PREGALLYEARS_ADMIT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+160
+161        PROC GCHART data = pregallyears;
+162        	pie Insurance_Nounknowns / type=percent;
+163        	TITLE "Pregnancy-Associated ED Visits by Insurance Payer";
+164        	LABEL Insurance_Nounknowns='Insurance Payer';
+165        	RUN;
+166        PROC GCHART data = pregallyears;
+NOTE: PROC GCHART data=WORK.PREGALLYEARS
+
+NOTE: ODS plot written: ./ods_output/gchart_pie.svg
+167        	pie Insurance_logreg / type=percent;
+168        	TITLE "Pregnancy-Associated ED Visits by Insurance Payer";
+169        	LABEL Insurance_logreg='Insurance Payer';
+170        	RUN;
+171
+172        	PROC GCHART data=pregallyears_admit;
+NOTE: PROC GCHART data=WORK.PREGALLYEARS
+
+NOTE: ODS plot written: ./ods_output/gchart_pie.svg
+173        	pie Dispo_Admit / type=percent;
+174        	TITLE "Pregnancy-Associated ED Visits ending in an Admission 2016-2020";
+175        	RUN;
+176        	PROC GCHART data=ncallyears_admit;
+NOTE: PROC GCHART data=WORK.PREGALLYEARS_ADMIT
+
+NOTE: ODS plot written: ./ods_output/gchart_pie.svg
+177        	pie Dispo_Admit / type=percent;
+178        	TITLE "All ED Visits for WRA ending in an Admission 2016-2020";
+179        	RUN;
+180
+181
+182
+183
+184
+185
+186
+187        proc gchart data=pregallyears;
+NOTE: PROC GCHART data=WORK.NCALLYEARS_ADMIT
+
+NOTE: ODS plot written: ./ods_output/gchart_pie.svg
+188        vbar Pregnancy_Associated / discrete type=percent group=Visit_Year subgroup=Insurance_NoUnknowns;
+189        title 'Pregnancy-Associated ED Visits by Visit Insurance Payer';
+190        run;
+191
+192        proc gchart data=pregallyears;
+NOTE: PROC GCHART data=WORK.PREGALLYEARS
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar.svg
+193        vbar Pregnancy_Associated / discrete group=Insurance_NoUnknowns;
+194        run;
+195        proc freq data=pregallyears;
+NOTE: PROC GCHART data=WORK.PREGALLYEARS
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar.svg
+196        table Insurance_NoUnknowns / Missing;
+197        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+198
+199        proc gchart data=ncallyears;
+200        vbar Pregnancy_Associated / discrete group=County_Type;
+201        run;
+202
+203
+204
+205
+206
+207
+208        proc sgplot data=pregallyears pctlevel=graph ;
+NOTE: PROC GCHART data=WORK.NCALLYEARS
+
+NOTE: ODS plot written: ./ods_output/gchart_vbar.svg
+209        	xaxis label='Year';
+210        	yaxis label='Count';
+211        	vbar Visit_Year / Group=Race_Nounknowns;
+212        	run;
+NOTE: PROC SGPLOT data=WORK.PREGALLYEARS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot5.svg
+213
+214        proc sgplot data=pregallyears pctlevel=graph ;
+215        	xaxis label='Year';
+216        	yaxis label='Proportion';
+217        	vbar Race_Nounknowns / Group=Insurance_Nounknowns;
+218        	run;
+NOTE: PROC SGPLOT data=WORK.PREGALLYEARS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot6.svg
+219
+220        proc sgplot data=pregallyears pctlevel=graph;
+221        	xaxis label='Year';
+222        	yaxis label='Proportion';
+223        	vbar Visit_Year / Group=Age_Group;
+224        	run;
+NOTE: PROC SGPLOT data=WORK.PREGALLYEARS
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot7.svg
+225
+226
+227
+228
+229
+230
+231        %LET _CLIENTTASKLABEL=;
+232        %LET _CLIENTPROCESSFLOWNAME=;
+233        %LET _CLIENTPROJECTPATH=;
+234        %LET _CLIENTPROJECTPATHHOST=;
+235        %LET _CLIENTPROJECTNAME=;
+236        %LET _SASPROGRAMFILE=;
+237        %LET _SASPROGRAMFILEHOST=;
+238
+239        ;*';*";*/;quit;run;
+240        ODS _ALL_ CLOSE;

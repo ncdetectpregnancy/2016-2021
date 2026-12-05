@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-05T06:17:47.189676Z",
+  "_captured_run_id": "r_ac59eab6410f41058cc3e0d2669d1dc8",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: PROC FREQ statement used.",
+    "NOTE: PROC LOGISTIC"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "Limit set by ERRORS= option reached.  Further errors of this type will not be printed.",
+      "Limit set by ERRORS= option reached.  Further errors of this type will not be printed.",
+      "Limit set by ERRORS= option reached.  Further errors of this type will not be printed."
+    ]
+  }
+}

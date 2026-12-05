@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_aors_charts",
+  "source_file": "3. AORs and charts.sas",
+  "source_blob_sha": "fb7ceeb5ac367433945e62ad8d14219768f513bb",
+  "source_commit": "0505ba645e70bd5186a1735c0fd74e02b3f3145c",
+  "notes": "Adjusted-odds-ratio PROC LOGISTIC models, FREQ checks, SGPLOT and GCHART charts. Mock 96-row cleaned datasets in autoexec.sas; script body only (Enterprise Guide wrapper removed)."
+}

@@ -1,0 +1,2018 @@
+                                            2016-2021 All ED Visits for WRA       06:17 Saturday, December 5, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                16       16.67            16        16.67
+                            2017                16       16.67            32        33.33
+                            2018                16       16.67            48        50.00
+                            2019                16       16.67            64        66.67
+                            2020                16       16.67            80        83.33
+                            2021                16       16.67            96       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years          15       15.63            15        15.63
+                            20-24 years          17       17.71            32        33.33
+                            25-29 years          17       17.71            49        51.04
+                            30-34 years          15       15.63            64        66.67
+                            35-39 years          16       16.67            80        83.33
+                            40-44 years          16       16.67            96       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                24       25.00            24        25.00
+                            Suburban             24       25.00            48        50.00
+                            Urban                48       50.00            96       100.00
+
+                                                                     Cumulative    Cumulative
+                           InsuranceText    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Insurance Co.          12       12.50            12        12.50
+                           Medicaid               36       37.50            48        50.00
+                           Medicare               12       12.50            60        62.50
+                           Other                  12       12.50            72        75.00
+                           Self-pay               12       12.50            84        87.50
+                           Unknown                12       12.50            96       100.00
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                                                     12       12.50            12        12.50
+                       Medicaid                      36       37.50            48        50.00
+                       Non-Medicaid                  48       50.00            96       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                          13       13.54            13        13.54
+                  Admitted                                13       13.54            26        27.08
+                  Died                                    14       14.58            40        41.67
+                  Discharged                              14       14.58            54        56.25
+                  Left AMA or Without Being Seen          14       14.58            68        70.83
+                  Other                                   14       14.58            82        85.42
+                  Transfer to Another Hospital            14       14.58            96       100.00
+
+                                       2016-2021 All Pregnancy-Related ED Visits                                       2
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                 9       25.71             9        25.71
+                            2017                 2        5.71            11        31.43
+                            2018                 9       25.71            20        57.14
+                            2019                 3        8.57            23        65.71
+                            2020                10       28.57            33        94.29
+                            2021                 2        5.71            35       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 3        8.57             3         8.57
+                            Suburban              4       11.43             7        20.00
+                            Urban                28       80.00            35       100.00
+
+                                                                     Cumulative    Cumulative
+                           InsuranceText    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           Insurance Co.           2        5.71             2         5.71
+                           Medicaid                5       14.29             7        20.00
+                           Medicare                2        5.71             9        25.71
+                           Other                   2        5.71            11        31.43
+                           Self-pay               12       34.29            23        65.71
+                           Unknown                12       34.29            35       100.00
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                                                     12       34.29            12        34.29
+                       Medicaid                       5       14.29            17        48.57
+                       Non-Medicaid                  18       51.43            35       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           3        8.57             3         8.57
+                  Admitted                                 3        8.57             6        17.14
+                  Died                                     3        8.57             9        25.71
+                  Discharged                              14       40.00            23        65.71
+                  Left AMA or Without Being Seen           4       11.43            27        77.14
+                  Other                                    4       11.43            31        88.57
+                  Transfer to Another Hospital             4       11.43            35       100.00
+
+                                            2017-2021 All ED Visits for WRA       06:17 Saturday, December 5, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         7        8.75             7         8.75
+                     American Indian                     7        8.75            14        17.50
+                     Asian & Pacific Islander           15       18.75            29        36.25
+                     Black or African American          23       28.75            52        65.00
+                     Other                               7        8.75            59        73.75
+                     White                              21       26.25            80       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                      16       20.00            16        20.00
+                      Hispanic Origin                 24       30.00            40        50.00
+                      Not of Hispanic Origin          40       50.00            80       100.00
+
+                                       2017-2021 All Pregnancy-Related ED Visits                                       4
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         2        7.69             2         7.69
+                     American Indian                     2        7.69             4        15.38
+                     Asian & Pacific Islander            6       23.08            10        38.46
+                     Black or African American           8       30.77            18        69.23
+                     Other                               2        7.69            20        76.92
+                     White                               6       23.08            26       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                      16       61.54            16        61.54
+                      Hispanic Origin                  4       15.38            20        76.92
+                      Not of Hispanic Origin           6       23.08            26       100.00
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026     5
+
+                                                  The MEANS Procedure
+
+          Variable                 N    N Miss         Maximum         Minimum            Mean         Std Dev
+          ----------------------------------------------------------------------------------------------------
+          age                     35         0      44.0000000      15.0000000      31.3142857       8.4983439
+          Pregnancy_Associated    35         0       1.0000000       1.0000000       1.0000000       0.0000000
+          ----------------------------------------------------------------------------------------------------
+
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026     6
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       29.0000000       7.9372539
+                                  Pregnancy_Associated       1.0000000       0.0000000
+                                  ----------------------------------------------------
+
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026     7
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       19.0000000       4.2426407
+                                  Pregnancy_Associated       1.0000000       0.0000000
+                                  ----------------------------------------------------
+
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026     8
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       32.3333333       8.5440037
+                                  Pregnancy_Associated       1.0000000       0.0000000
+                                  ----------------------------------------------------
+
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026     9
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       30.0000000       6.0000000
+                                  Pregnancy_Associated       1.0000000       0.0000000
+                                  ----------------------------------------------------
+
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026    10
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       33.4000000       8.5790442
+                                  Pregnancy_Associated       1.0000000       0.0000000
+                                  ----------------------------------------------------
+
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026    11
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       41.0000000       4.2426407
+                                  Pregnancy_Associated       1.0000000       0.0000000
+                                  ----------------------------------------------------
+
+
+                                          Mean Age pregnancy-related ED Visits    06:17 Saturday, December 5, 2026    12
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       31.3142857       8.4983439
+                                  Pregnancy_Associated       1.0000000       0.0000000
+                                  ----------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    13
+
+                                                  The MEANS Procedure
+
+          Variable                 N    N Miss         Maximum         Minimum            Mean         Std Dev
+          ----------------------------------------------------------------------------------------------------
+          age                     96         0      44.0000000      15.0000000      29.5000000       8.6572148
+          Pregnancy_Associated    96         0       1.0000000       0.0000000       0.3645833       0.4838397
+          ----------------------------------------------------------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    14
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       27.0000000       8.4852814
+                                  Pregnancy_Associated       0.5625000       0.5123475
+                                  ----------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    15
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       27.6250000       8.6168440
+                                  Pregnancy_Associated       0.1250000       0.3415650
+                                  ----------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    16
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       29.0000000       8.4852814
+                                  Pregnancy_Associated       0.5625000       0.5123475
+                                  ----------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    17
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       30.3750000       8.6168440
+                                  Pregnancy_Associated       0.1875000       0.4031129
+                                  ----------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    18
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       31.7500000       9.0000000
+                                  Pregnancy_Associated       0.6250000       0.5000000
+                                  ----------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    19
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       31.2500000       9.0000000
+                                  Pregnancy_Associated       0.1250000       0.3415650
+                                  ----------------------------------------------------
+
+
+                                             Mean Age ED Visits for all WRA       06:17 Saturday, December 5, 2026    20
+
+                                                  The MEANS Procedure
+
+                                  Variable                        Mean         Std Dev
+                                  ----------------------------------------------------
+                                  age                       29.5000000       8.6572148
+                                  Pregnancy_Associated       0.3645833       0.4838397
+                                  ----------------------------------------------------
+
+
+                                                 2016 Pregnancy-Related           06:17 Saturday, December 5, 2026    21
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                 9      100.00             9       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           1       11.11             1        11.11
+                            20-24 years           1       11.11             2        22.22
+                            25-29 years           3       33.33             5        55.56
+                            30-34 years           2       22.22             7        77.78
+                            35-39 years           2       22.22             9       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         1       11.11             1        11.11
+                     American Indian                     1       11.11             2        22.22
+                     Asian & Pacific Islander            1       11.11             3        33.33
+                     Black or African American           2       22.22             5        55.56
+                     Other                               1       11.11             6        66.67
+                     White                               3       33.33             9       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                       8       88.89             8        88.89
+                      Not of Hispanic Origin           1       11.11             9       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Urban                 9      100.00             9       100.00
+
+                                                                      Cumulative    Cumulative
+                         Insurance_logreg    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                                    4       44.44             4        44.44
+                         Medicaid                   1       11.11             5        55.56
+                         Self-pay                   4       44.44             9       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           1       11.11             1        11.11
+                  Admitted                                 1       11.11             2        22.22
+                  Died                                     1       11.11             3        33.33
+                  Discharged                               2       22.22             5        55.56
+                  Left AMA or Without Being Seen           1       11.11             6        66.67
+                  Other                                    2       22.22             8        88.89
+                  Transfer to Another Hospital             1       11.11             9       100.00
+
+                                                 2017 Pregnancy-Related           06:17 Saturday, December 5, 2026    22
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2017                 2      100.00             2       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           1       50.00             1        50.00
+                            20-24 years           1       50.00             2       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                     1       50.00             1        50.00
+                     Black or African American           1       50.00             2       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  1       50.00             1        50.00
+                      Not of Hispanic Origin           1       50.00             2       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 1       50.00             1        50.00
+                            Suburban              1       50.00             2       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Non-Medicaid Government Payer           1       50.00             1        50.00
+                   Other                                   1       50.00             2       100.00
+
+                                                                    Cumulative    Cumulative
+                           Dispo_Simple    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           Discharged             2      100.00             2       100.00
+
+                                                 2018 Pregnancy-Related           06:17 Saturday, December 5, 2026    23
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2018                 9      100.00             9       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           1       11.11             1        11.11
+                            20-24 years           1       11.11             2        22.22
+                            25-29 years           2       22.22             4        44.44
+                            35-39 years           2       22.22             6        66.67
+                            40-44 years           3       33.33             9       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         1       11.11             1        11.11
+                     Asian & Pacific Islander            2       22.22             3        33.33
+                     Black or African American           3       33.33             6        66.67
+                     Other                               1       11.11             7        77.78
+                     White                               2       22.22             9       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                       8       88.89             8        88.89
+                      Not of Hispanic Origin           1       11.11             9       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Urban                 9      100.00             9       100.00
+
+                                                                      Cumulative    Cumulative
+                         Insurance_logreg    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                                    4       44.44             4        44.44
+                         Medicaid                   1       11.11             5        55.56
+                         Self-pay                   4       44.44             9       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           1       11.11             1        11.11
+                  Admitted                                 1       11.11             2        22.22
+                  Died                                     1       11.11             3        33.33
+                  Discharged                               2       22.22             5        55.56
+                  Left AMA or Without Being Seen           1       11.11             6        66.67
+                  Other                                    1       11.11             7        77.78
+                  Transfer to Another Hospital             2       22.22             9       100.00
+
+                                                 2019 Pregnancy-Related           06:17 Saturday, December 5, 2026    24
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2019                 3      100.00             3       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            20-24 years           1       33.33             1        33.33
+                            30-34 years           1       33.33             2        66.67
+                            35-39 years           1       33.33             3       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     Asian & Pacific Islander            1       33.33             1        33.33
+                     Black or African American           1       33.33             2        66.67
+                     White                               1       33.33             3       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  2       66.67             2        66.67
+                      Not of Hispanic Origin           1       33.33             3       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 1       33.33             1        33.33
+                            Suburban              2       66.67             3       100.00
+
+                                                                      Cumulative    Cumulative
+                         Insurance_logreg    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         Medicaid                   1       33.33             1        33.33
+                         Other                      1       33.33             2        66.67
+                         Private                    1       33.33             3       100.00
+
+                                                                    Cumulative    Cumulative
+                           Dispo_Simple    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           Discharged             3      100.00             3       100.00
+
+                                                 2020 Pregnancy-Related           06:17 Saturday, December 5, 2026    25
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2020                10      100.00            10       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           1       10.00             1        10.00
+                            25-29 years           2       20.00             3        30.00
+                            30-34 years           2       20.00             5        50.00
+                            35-39 years           2       20.00             7        70.00
+                            40-44 years           3       30.00            10       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         1       10.00             1        10.00
+                     American Indian                     1       10.00             2        20.00
+                     Asian & Pacific Islander            3       30.00             5        50.00
+                     Black or African American           2       20.00             7        70.00
+                     Other                               1       10.00             8        80.00
+                     White                               2       20.00            10       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                       8       80.00             8        80.00
+                      Not of Hispanic Origin           2       20.00            10       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Urban                10      100.00            10       100.00
+
+                                                                      Cumulative    Cumulative
+                         Insurance_logreg    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                                    4       40.00             4        40.00
+                         Medicaid                   2       20.00             6        60.00
+                         Self-pay                   4       40.00            10       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           1       10.00             1        10.00
+                  Admitted                                 1       10.00             2        20.00
+                  Died                                     1       10.00             3        30.00
+                  Discharged                               3       30.00             6        60.00
+                  Left AMA or Without Being Seen           2       20.00             8        80.00
+                  Other                                    1       10.00             9        90.00
+                  Transfer to Another Hospital             1       10.00            10       100.00
+
+                                                 2021 Pregnancy-Related           06:17 Saturday, December 5, 2026    26
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2021                 2      100.00             2       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            35-39 years           1       50.00             1        50.00
+                            40-44 years           1       50.00             2       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     Black or African American           1       50.00             1        50.00
+                     White                               1       50.00             2       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  1       50.00             1        50.00
+                      Not of Hispanic Origin           1       50.00             2       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 1       50.00             1        50.00
+                            Suburban              1       50.00             2       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Non-Medicaid Government Payer           1       50.00             1        50.00
+                   Private                                 1       50.00             2       100.00
+
+                                                                    Cumulative    Cumulative
+                           Dispo_Simple    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                           Discharged             2      100.00             2       100.00
+
+                                               2016 All ED Visits for WRA         06:17 Saturday, December 5, 2026    27
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                16      100.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           3       18.75             3        18.75
+                            20-24 years           3       18.75             6        37.50
+                            25-29 years           4       25.00            10        62.50
+                            30-34 years           3       18.75            13        81.25
+                            35-39 years           3       18.75            16       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         1        6.25             1         6.25
+                     American Indian                     2       12.50             3        18.75
+                     Asian & Pacific Islander            2       12.50             5        31.25
+                     Black or African American           3       18.75             8        50.00
+                     Other                               2       12.50            10        62.50
+                     White                               6       37.50            16       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                       8       50.00             8        50.00
+                      Not of Hispanic Origin           8       50.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Urban                16      100.00            16       100.00
+
+                                                                      Cumulative    Cumulative
+                         Insurance_logreg    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                                    4       25.00             4        25.00
+                         Medicaid                   8       50.00            12        75.00
+                         Self-pay                   4       25.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           2       12.50             2        12.50
+                  Admitted                                 3       18.75             5        31.25
+                  Died                                     2       12.50             7        43.75
+                  Discharged                               2       12.50             9        56.25
+                  Left AMA or Without Being Seen           2       12.50            11        68.75
+                  Other                                    3       18.75            14        87.50
+                  Transfer to Another Hospital             2       12.50            16       100.00
+
+                                               2017 All ED Visits for WRA         06:17 Saturday, December 5, 2026    28
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2017                16      100.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           3       18.75             3        18.75
+                            20-24 years           4       25.00             7        43.75
+                            25-29 years           3       18.75            10        62.50
+                            30-34 years           3       18.75            13        81.25
+                            40-44 years           3       18.75            16       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         1        6.25             1         6.25
+                     American Indian                     2       12.50             3        18.75
+                     Asian & Pacific Islander            2       12.50             5        31.25
+                     Black or African American           4       25.00             9        56.25
+                     Other                               2       12.50            11        68.75
+                     White                               5       31.25            16       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  8       50.00             8        50.00
+                      Not of Hispanic Origin           8       50.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 8       50.00             8        50.00
+                            Suburban              8       50.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Medicaid                                4       25.00             4        25.00
+                   Non-Medicaid Government Payer           4       25.00             8        50.00
+                   Other                                   4       25.00            12        75.00
+                   Private                                 4       25.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           3       18.75             3        18.75
+                  Admitted                                 2       12.50             5        31.25
+                  Died                                     2       12.50             7        43.75
+                  Discharged                               2       12.50             9        56.25
+                  Left AMA or Without Being Seen           2       12.50            11        68.75
+                  Other                                    2       12.50            13        81.25
+                  Transfer to Another Hospital             3       18.75            16       100.00
+
+                                               2018 All ED Visits for WRA         06:17 Saturday, December 5, 2026    29
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2018                16      100.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           3       18.75             3        18.75
+                            20-24 years           3       18.75             6        37.50
+                            25-29 years           4       25.00            10        62.50
+                            35-39 years           3       18.75            13        81.25
+                            40-44 years           3       18.75            16       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         1        6.25             1         6.25
+                     American Indian                     1        6.25             2        12.50
+                     Asian & Pacific Islander            2       12.50             4        25.00
+                     Black or African American           6       37.50            10        62.50
+                     Other                               2       12.50            12        75.00
+                     White                               4       25.00            16       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                       8       50.00             8        50.00
+                      Not of Hispanic Origin           8       50.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Urban                16      100.00            16       100.00
+
+                                                                      Cumulative    Cumulative
+                         Insurance_logreg    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                                    4       25.00             4        25.00
+                         Medicaid                   8       50.00            12        75.00
+                         Self-pay                   4       25.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           2       12.50             2        12.50
+                  Admitted                                 2       12.50             4        25.00
+                  Died                                     3       18.75             7        43.75
+                  Discharged                               2       12.50             9        56.25
+                  Left AMA or Without Being Seen           2       12.50            11        68.75
+                  Other                                    2       12.50            13        81.25
+                  Transfer to Another Hospital             3       18.75            16       100.00
+
+                                               2019 All ED Visits for WRA         06:17 Saturday, December 5, 2026    30
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2019                16      100.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           3       18.75             3        18.75
+                            20-24 years           3       18.75             6        37.50
+                            30-34 years           3       18.75             9        56.25
+                            35-39 years           4       25.00            13        81.25
+                            40-44 years           3       18.75            16       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         1        6.25             1         6.25
+                     American Indian                     1        6.25             2        12.50
+                     Asian & Pacific Islander            4       25.00             6        37.50
+                     Black or African American           6       37.50            12        75.00
+                     Other                               1        6.25            13        81.25
+                     White                               3       18.75            16       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  8       50.00             8        50.00
+                      Not of Hispanic Origin           8       50.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 8       50.00             8        50.00
+                            Suburban              8       50.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Medicaid                                4       25.00             4        25.00
+                   Non-Medicaid Government Payer           4       25.00             8        50.00
+                   Other                                   4       25.00            12        75.00
+                   Private                                 4       25.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           2       12.50             2        12.50
+                  Admitted                                 2       12.50             4        25.00
+                  Died                                     3       18.75             7        43.75
+                  Discharged                               3       18.75            10        62.50
+                  Left AMA or Without Being Seen           2       12.50            12        75.00
+                  Other                                    2       12.50            14        87.50
+                  Transfer to Another Hospital             2       12.50            16       100.00
+
+                                               2020 All ED Visits for WRA         06:17 Saturday, December 5, 2026    31
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2020                16      100.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           3       18.75             3        18.75
+                            25-29 years           3       18.75             6        37.50
+                            30-34 years           3       18.75             9        56.25
+                            35-39 years           3       18.75            12        75.00
+                            40-44 years           4       25.00            16       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         2       12.50             2        12.50
+                     American Indian                     1        6.25             3        18.75
+                     Asian & Pacific Islander            4       25.00             7        43.75
+                     Black or African American           4       25.00            11        68.75
+                     Other                               1        6.25            12        75.00
+                     White                               4       25.00            16       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                       8       50.00             8        50.00
+                      Not of Hispanic Origin           8       50.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Urban                16      100.00            16       100.00
+
+                                                                      Cumulative    Cumulative
+                         Insurance_logreg    Frequency     Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                                                    4       25.00             4        25.00
+                         Medicaid                   8       50.00            12        75.00
+                         Self-pay                   4       25.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           2       12.50             2        12.50
+                  Admitted                                 2       12.50             4        25.00
+                  Died                                     2       12.50             6        37.50
+                  Discharged                               3       18.75             9        56.25
+                  Left AMA or Without Being Seen           3       18.75            12        75.00
+                  Other                                    2       12.50            14        87.50
+                  Transfer to Another Hospital             2       12.50            16       100.00
+
+                                               2021 All ED Visits for WRA         06:17 Saturday, December 5, 2026    32
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2021                16      100.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            20-24 years           4       25.00             4        25.00
+                            25-29 years           3       18.75             7        43.75
+                            30-34 years           3       18.75            10        62.50
+                            35-39 years           3       18.75            13        81.25
+                            40-44 years           3       18.75            16       100.00
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         2       12.50             2        12.50
+                     American Indian                     2       12.50             4        25.00
+                     Asian & Pacific Islander            3       18.75             7        43.75
+                     Black or African American           3       18.75            10        62.50
+                     Other                               1        6.25            11        68.75
+                     White                               5       31.25            16       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  8       50.00             8        50.00
+                      Not of Hispanic Origin           8       50.00            16       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 8       50.00             8        50.00
+                            Suburban              8       50.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                   Medicaid                                4       25.00             4        25.00
+                   Non-Medicaid Government Payer           4       25.00             8        50.00
+                   Other                                   4       25.00            12        75.00
+                   Private                                 4       25.00            16       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           2       12.50             2        12.50
+                  Admitted                                 2       12.50             4        25.00
+                  Died                                     2       12.50             6        37.50
+                  Discharged                               2       12.50             8        50.00
+                  Left AMA or Without Being Seen           3       18.75            11        68.75
+                  Other                                    3       18.75            14        87.50
+                  Transfer to Another Hospital             2       12.50            16       100.00
+
+                                            2016-2020 All Pregnancy-Related       06:17 Saturday, December 5, 2026    33
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                 9       25.71             9        25.71
+                            2017                 2        5.71            11        31.43
+                            2018                 9       25.71            20        57.14
+                            2019                 3        8.57            23        65.71
+                            2020                10       28.57            33        94.29
+                            2021                 2        5.71            35       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 3        8.57             3         8.57
+                            Suburban              4       11.43             7        20.00
+                            Urban                28       80.00            35       100.00
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                                                     12       34.29            12        34.29
+                       Medicaid                       5       14.29            17        48.57
+                       Non-Medicaid                  18       51.43            35       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                                                          12       34.29            12        34.29
+                   Medicaid                                5       14.29            17        48.57
+                   Non-Medicaid Government Payer           2        5.71            19        54.29
+                   Other                                   2        5.71            21        60.00
+                   Private                                 2        5.71            23        65.71
+                   Self-pay                               12       34.29            35       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                           3        8.57             3         8.57
+                  Admitted                                 3        8.57             6        17.14
+                  Died                                     3        8.57             9        25.71
+                  Discharged                              14       40.00            23        65.71
+                  Left AMA or Without Being Seen           4       11.43            27        77.14
+                  Other                                    4       11.43            31        88.57
+                  Transfer to Another Hospital             4       11.43            35       100.00
+
+                                            2017-2020 All Pregnancy-Related       06:17 Saturday, December 5, 2026    34
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         2        7.69             2         7.69
+                     American Indian                     2        7.69             4        15.38
+                     Asian & Pacific Islander            6       23.08            10        38.46
+                     Black or African American           8       30.77            18        69.23
+                     Other                               2        7.69            20        76.92
+                     White                               6       23.08            26       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                      16       61.54            16        61.54
+                      Hispanic Origin                  4       15.38            20        76.92
+                      Not of Hispanic Origin           6       23.08            26       100.00
+
+                                            2016-2020 All ED visits for WRA       06:17 Saturday, December 5, 2026    35
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                16       16.67            16        16.67
+                            2017                16       16.67            32        33.33
+                            2018                16       16.67            48        50.00
+                            2019                16       16.67            64        66.67
+                            2020                16       16.67            80        83.33
+                            2021                16       16.67            96       100.00
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years          15       15.63            15        15.63
+                            20-24 years          17       17.71            32        33.33
+                            25-29 years          17       17.71            49        51.04
+                            30-34 years          15       15.63            64        66.67
+                            35-39 years          16       16.67            80        83.33
+                            40-44 years          16       16.67            96       100.00
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                24       25.00            24        25.00
+                            Suburban             24       25.00            48        50.00
+                            Urban                48       50.00            96       100.00
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                                                     12       12.50            12        12.50
+                       Medicaid                      36       37.50            48        50.00
+                       Non-Medicaid                  48       50.00            96       100.00
+
+                                                                             Cumulative    Cumulative
+                   Insurance_logreg                 Frequency     Percent     Frequency      Percent
+                   ----------------------------------------------------------------------------------
+                                                          12       12.50            12        12.50
+                   Medicaid                               36       37.50            48        50.00
+                   Non-Medicaid Government Payer          12       12.50            60        62.50
+                   Other                                  12       12.50            72        75.00
+                   Private                                12       12.50            84        87.50
+                   Self-pay                               12       12.50            96       100.00
+
+                                                                             Cumulative    Cumulative
+                  Dispo_Simple                      Frequency     Percent     Frequency      Percent
+                  -----------------------------------------------------------------------------------
+                                                          13       13.54            13        13.54
+                  Admitted                                13       13.54            26        27.08
+                  Died                                    14       14.58            40        41.67
+                  Discharged                              14       14.58            54        56.25
+                  Left AMA or Without Being Seen          14       14.58            68        70.83
+                  Other                                   14       14.58            82        85.42
+                  Transfer to Another Hospital            14       14.58            96       100.00
+
+                                            2017-2020 All ED visits for WRA       06:17 Saturday, December 5, 2026    36
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                                                         7        8.75             7         8.75
+                     American Indian                     7        8.75            14        17.50
+                     Asian & Pacific Islander           15       18.75            29        36.25
+                     Black or African American          23       28.75            52        65.00
+                     Other                               7        8.75            59        73.75
+                     White                              21       26.25            80       100.00
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                                                      16       20.00            16        20.00
+                      Hispanic Origin                 24       30.00            40        50.00
+                      Not of Hispanic Origin          40       50.00            80       100.00
+
+                                          TABLE A--One Sample T-test 2016-2019    06:17 Saturday, December 5, 2026    37
+
+                                                  The TTEST Procedure
+                                            Variable:  Pregnancy_Associated
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     96    0.3646    0.4838    0.0494         0    1.0000
+
+                                            95% CL Mean                  95% CL Std Dev
+                                   Mean     Lower     Upper   Std Dev     Lower     Upper
+                               --------  --------  --------  --------  --------  --------
+                                 0.3646    0.2826     Infty    0.4838    0.4237    0.5640
+
+                                                    DF   t Value    Pr > t
+                                              --------  --------  --------
+                                                    95      6.45    <.0001
+
+
+                                                 2016 One Sample T-test           06:17 Saturday, December 5, 2026    38
+
+                                                  The TTEST Procedure
+                                            Variable:  Pregnancy_Associated
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     16    0.5625    0.5123    0.1281         0    1.0000
+
+                                            95% CL Mean                  95% CL Std Dev
+                                   Mean     Lower     Upper   Std Dev     Lower     Upper
+                               --------  --------  --------  --------  --------  --------
+                                 0.5625    0.3380     Infty    0.5123    0.3785    0.7930
+
+                                                    DF   t Value    Pr > t
+                                              --------  --------  --------
+                                                    15      4.02    0.0006
+
+
+                                                 2017 One Sample T-test           06:17 Saturday, December 5, 2026    39
+
+                                                  The TTEST Procedure
+                                            Variable:  Pregnancy_Associated
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     16    0.1250    0.3416    0.0854         0    1.0000
+
+                                            95% CL Mean                  95% CL Std Dev
+                                   Mean     Lower     Upper   Std Dev     Lower     Upper
+                               --------  --------  --------  --------  --------  --------
+                                 0.1250   -0.0247     Infty    0.3416    0.2523    0.5286
+
+                                                    DF   t Value    Pr > t
+                                              --------  --------  --------
+                                                    15      0.93    0.1848
+
+
+                                                 2018 One Sample T-test           06:17 Saturday, December 5, 2026    40
+
+                                                  The TTEST Procedure
+                                            Variable:  Pregnancy_Associated
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     16    0.5625    0.5123    0.1281         0    1.0000
+
+                                            95% CL Mean                  95% CL Std Dev
+                                   Mean     Lower     Upper   Std Dev     Lower     Upper
+                               --------  --------  --------  --------  --------  --------
+                                 0.5625    0.3380     Infty    0.5123    0.3785    0.7930
+
+                                                    DF   t Value    Pr > t
+                                              --------  --------  --------
+                                                    15      4.03    0.0005
+
+
+                                                 2019 One Sample T-test           06:17 Saturday, December 5, 2026    41
+
+                                                  The TTEST Procedure
+                                            Variable:  Pregnancy_Associated
+
+                                      N      Mean   Std Dev   Std Err   Minimum   Maximum
+                               --------  --------  --------  --------  --------  --------
+                                     16    0.1875    0.4031    0.1008         0    1.0000
+
+                                            95% CL Mean                  95% CL Std Dev
+                                   Mean     Lower     Upper   Std Dev     Lower     Upper
+                               --------  --------  --------  --------  --------  --------
+                                 0.1875    0.0108     Infty    0.4031    0.2978    0.6239
+
+                                                    DF   t Value    Pr > t
+                                              --------  --------  --------
+                                                    15      1.41    0.0889
+
+
+                                              Age Stratification 2016-2020        06:17 Saturday, December 5, 2026    42
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                  Binomial Proportion
+                                                Age_Group = 15-19 years
+
+                                      Proportion                           0.1143
+                                      ASE                                  0.0538
+                                      95% Lower Conf Limit                 0.0089
+                                      95% Upper Conf Limit                 0.2197
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0320
+                                      95% Upper Conf Limit                 0.2674
+
+                                             Test of H0: Proportion = 0.165
+
+                                            ASE under H0              0.0627
+                                            Z                        -0.8083
+                                            One-sided Pr <  Z         0.2095
+                                            Two-sided Pr > |Z|        0.4189
+
+                                                    Sample Size = 35
+
+
+                                              Age Stratification 2016-2020        06:17 Saturday, December 5, 2026    43
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                  Binomial Proportion
+                                                Age_Group = 20-24 years
+
+                                      Proportion                           0.1143
+                                      ASE                                  0.0538
+                                      95% Lower Conf Limit                 0.0089
+                                      95% Upper Conf Limit                 0.2197
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0320
+                                      95% Upper Conf Limit                 0.2674
+
+                                             Test of H0: Proportion = 0.166
+
+                                            ASE under H0              0.0629
+                                            Z                        -0.8223
+                                            One-sided Pr <  Z         0.2055
+                                            Two-sided Pr > |Z|        0.4109
+
+                                                    Sample Size = 35
+
+
+                                              Age Stratification 2016-2020        06:17 Saturday, December 5, 2026    44
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                  Binomial Proportion
+                                                Age_Group = 25-29 years
+
+                                      Proportion                           0.2000
+                                      ASE                                  0.0676
+                                      95% Lower Conf Limit                 0.0675
+                                      95% Upper Conf Limit                 0.3325
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0844
+                                      95% Upper Conf Limit                 0.3694
+
+                                             Test of H0: Proportion = 0.176
+
+                                            ASE under H0              0.0644
+                                            Z                         0.3728
+                                            One-sided Pr >  Z         0.3546
+                                            Two-sided Pr > |Z|        0.7093
+
+                                                    Sample Size = 35
+
+
+                                              Age Stratification 2016-2020        06:17 Saturday, December 5, 2026    45
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                  Binomial Proportion
+                                                Age_Group = 30-34 years
+
+                                      Proportion                           0.1429
+                                      ASE                                  0.0591
+                                      95% Lower Conf Limit                 0.0269
+                                      95% Upper Conf Limit                 0.2588
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0481
+                                      95% Upper Conf Limit                 0.3026
+
+                                             Test of H0: Proportion = 0.167
+
+                                            ASE under H0              0.0630
+                                            Z                        -0.3829
+                                            One-sided Pr <  Z         0.3509
+                                            Two-sided Pr > |Z|        0.7018
+
+                                                    Sample Size = 35
+
+
+                                              Age Stratification 2016-2020        06:17 Saturday, December 5, 2026    46
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                  Binomial Proportion
+                                                Age_Group = 35-39 years
+
+                                      Proportion                           0.2286
+                                      ASE                                  0.0710
+                                      95% Lower Conf Limit                 0.0895
+                                      95% Upper Conf Limit                 0.3677
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.1042
+                                      95% Upper Conf Limit                 0.4014
+
+                                             Test of H0: Proportion = 0.165
+
+                                            ASE under H0              0.0627
+                                            Z                         1.0132
+                                            One-sided Pr >  Z         0.1555
+                                            Two-sided Pr > |Z|        0.3109
+
+                                                    Sample Size = 35
+
+
+                                              Age Stratification 2016-2020        06:17 Saturday, December 5, 2026    47
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           4       11.43             4        11.43
+                            20-24 years           4       11.43             8        22.86
+                            25-29 years           7       20.00            15        42.86
+                            30-34 years           5       14.29            20        57.14
+                            35-39 years           8       22.86            28        80.00
+                            40-44 years           7       20.00            35       100.00
+
+                                                  Binomial Proportion
+                                                Age_Group = 40-44 years
+
+                                      Proportion                           0.2000
+                                      ASE                                  0.0676
+                                      95% Lower Conf Limit                 0.0675
+                                      95% Upper Conf Limit                 0.3325
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0844
+                                      95% Upper Conf Limit                 0.3694
+
+                                             Test of H0: Proportion = 0.162
+
+                                            ASE under H0              0.0623
+                                            Z                         0.6102
+                                            One-sided Pr >  Z         0.2709
+                                            Two-sided Pr > |Z|        0.5418
+
+                                                    Sample Size = 35
+
+
+                                             Race Stratification 2017-2021        06:17 Saturday, December 5, 2026    48
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                     2        8.33             2         8.33
+                     Asian & Pacific Islander            6       25.00             8        33.33
+                     Black or African American           8       33.33            16        66.67
+                     Other                               2        8.33            18        75.00
+                     White                               6       25.00            24       100.00
+
+                                                 Frequency Missing = 2
+
+                                                  Binomial Proportion
+                                           Race_Nounknowns = American Indian
+
+                                      Proportion                           0.0833
+                                      ASE                                  0.0564
+                                      95% Lower Conf Limit                 0.0000
+                                      95% Upper Conf Limit                 0.1939
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0103
+                                      95% Upper Conf Limit                 0.2700
+
+                                             Test of H0: Proportion = 0.018
+
+                                            ASE under H0              0.0271
+                                            Z                         2.4074
+                                            One-sided Pr >  Z         0.0080
+                                            Two-sided Pr > |Z|        0.0161
+
+                                               Effective Sample Size = 24
+                                                 Frequency Missing = 2
+
+
+                                             Race Stratification 2017-2021        06:17 Saturday, December 5, 2026    49
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                     2        8.33             2         8.33
+                     Asian & Pacific Islander            6       25.00             8        33.33
+                     Black or African American           8       33.33            16        66.67
+                     Other                               2        8.33            18        75.00
+                     White                               6       25.00            24       100.00
+
+                                                 Frequency Missing = 2
+
+                                                  Binomial Proportion
+                                       Race_Nounknowns = Asian & Pacific Islander
+
+                                      Proportion                           0.2500
+                                      ASE                                  0.0884
+                                      95% Lower Conf Limit                 0.0768
+                                      95% Upper Conf Limit                 0.4232
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0977
+                                      95% Upper Conf Limit                 0.4671
+
+                                             Test of H0: Proportion = 0.044
+
+                                            ASE under H0              0.0419
+                                            Z                         4.9206
+                                            One-sided Pr >  Z         <.0001
+                                            Two-sided Pr > |Z|        <.0001
+
+                                               Effective Sample Size = 24
+                                                 Frequency Missing = 2
+
+
+                                             Race Stratification 2017-2021        06:17 Saturday, December 5, 2026    50
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                     2        8.33             2         8.33
+                     Asian & Pacific Islander            6       25.00             8        33.33
+                     Black or African American           8       33.33            16        66.67
+                     Other                               2        8.33            18        75.00
+                     White                               6       25.00            24       100.00
+
+                                                 Frequency Missing = 2
+
+                                                  Binomial Proportion
+                                      Race_Nounknowns = Black or African American
+
+                                      Proportion                           0.3333
+                                      ASE                                  0.0962
+                                      95% Lower Conf Limit                 0.1447
+                                      95% Upper Conf Limit                 0.5219
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.1563
+                                      95% Upper Conf Limit                 0.5532
+
+                                             Test of H0: Proportion = 0.257
+
+                                            ASE under H0              0.0892
+                                            Z                         0.8558
+                                            One-sided Pr >  Z         0.1961
+                                            Two-sided Pr > |Z|        0.3921
+
+                                               Effective Sample Size = 24
+                                                 Frequency Missing = 2
+
+
+                                             Race Stratification 2017-2021        06:17 Saturday, December 5, 2026    51
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                     2        8.33             2         8.33
+                     Asian & Pacific Islander            6       25.00             8        33.33
+                     Black or African American           8       33.33            16        66.67
+                     Other                               2        8.33            18        75.00
+                     White                               6       25.00            24       100.00
+
+                                                 Frequency Missing = 2
+
+                                                  Binomial Proportion
+                                                Race_Nounknowns = White
+
+                                      Proportion                           0.2500
+                                      ASE                                  0.0884
+                                      95% Lower Conf Limit                 0.0768
+                                      95% Upper Conf Limit                 0.4232
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0977
+                                      95% Upper Conf Limit                 0.4671
+
+                                             Test of H0: Proportion = 0.681
+
+                                            ASE under H0              0.0951
+                                            Z                        -4.5302
+                                            One-sided Pr <  Z         <.0001
+                                            Two-sided Pr > |Z|        <.0001
+
+                                               Effective Sample Size = 24
+                                                 Frequency Missing = 2
+
+
+                                           Ethnicity Stratification 2017-2021     06:17 Saturday, December 5, 2026    52
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  4       40.00             4        40.00
+                      Not of Hispanic Origin           6       60.00            10       100.00
+
+                                                 Frequency Missing = 16
+
+                                                  Binomial Proportion
+                                         Ethnicity_Nounknowns = Hispanic Origin
+
+                                      Proportion                           0.4000
+                                      ASE                                  0.1549
+                                      95% Lower Conf Limit                 0.0964
+                                      95% Upper Conf Limit                 0.7036
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.1216
+                                      95% Upper Conf Limit                 0.7376
+
+                                             Test of H0: Proportion = 0.109
+
+                                            ASE under H0              0.0985
+                                            Z                         2.9528
+                                            One-sided Pr >  Z         0.0016
+                                            Two-sided Pr > |Z|        0.0031
+
+                                               Effective Sample Size = 10
+                                                 Frequency Missing = 16
+
+
+                                           Ethnicity Stratification 2017-2021     06:17 Saturday, December 5, 2026    53
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  4       40.00             4        40.00
+                      Not of Hispanic Origin           6       60.00            10       100.00
+
+                                                 Frequency Missing = 16
+
+                                                  Binomial Proportion
+                                     Ethnicity_Nounknowns = Not of Hispanic Origin
+
+                                      Proportion                           0.6000
+                                      ASE                                  0.1549
+                                      95% Lower Conf Limit                 0.2964
+                                      95% Upper Conf Limit                 0.9036
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.2624
+                                      95% Upper Conf Limit                 0.8784
+
+                                             Test of H0: Proportion = 0.892
+
+                                            ASE under H0              0.0982
+                                            Z                        -2.9750
+                                            One-sided Pr <  Z         0.0015
+                                            Two-sided Pr > |Z|        0.0029
+
+                                               Effective Sample Size = 10
+                                                 Frequency Missing = 16
+
+
+                                                         Rural                    06:17 Saturday, December 5, 2026    54
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 3        8.57             3         8.57
+                            Suburban              4       11.43             7        20.00
+                            Urban                28       80.00            35       100.00
+
+                                                  Binomial Proportion
+                                                  County_Type = Rural
+
+                                      Proportion                           0.0857
+                                      ASE                                  0.0473
+                                      95% Lower Conf Limit                 0.0000
+                                      95% Upper Conf Limit                 0.1785
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0180
+                                      95% Upper Conf Limit                 0.2306
+
+                                             Test of H0: Proportion = 0.355
+
+                                            ASE under H0              0.0809
+                                            Z                        -3.3293
+                                            One-sided Pr <  Z         0.0004
+                                            Two-sided Pr > |Z|        0.0009
+
+                                                    Sample Size = 35
+
+
+                                                        Suburban                  06:17 Saturday, December 5, 2026    55
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 3        8.57             3         8.57
+                            Suburban              4       11.43             7        20.00
+                            Urban                28       80.00            35       100.00
+
+                                                  Binomial Proportion
+                                                 County_Type = Suburban
+
+                                      Proportion                           0.1143
+                                      ASE                                  0.0538
+                                      95% Lower Conf Limit                 0.0089
+                                      95% Upper Conf Limit                 0.2197
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0320
+                                      95% Upper Conf Limit                 0.2674
+
+                                             Test of H0: Proportion = 0.252
+
+                                            ASE under H0              0.0734
+                                            Z                        -1.8766
+                                            One-sided Pr <  Z         0.0303
+                                            Two-sided Pr > |Z|        0.0606
+
+                                                    Sample Size = 35
+
+
+                                                         Urban                    06:17 Saturday, December 5, 2026    56
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 3        8.57             3         8.57
+                            Suburban              4       11.43             7        20.00
+                            Urban                28       80.00            35       100.00
+
+                                                  Binomial Proportion
+                                                  County_Type = Urban
+
+                                      Proportion                           0.8000
+                                      ASE                                  0.0676
+                                      95% Lower Conf Limit                 0.6675
+                                      95% Upper Conf Limit                 0.9325
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.6306
+                                      95% Upper Conf Limit                 0.9156
+
+                                             Test of H0: Proportion = 0.393
+
+                                            ASE under H0              0.0826
+                                            Z                         4.9299
+                                            One-sided Pr >  Z         <.0001
+                                            Two-sided Pr > |Z|        <.0001
+
+                                                    Sample Size = 35
+
+
+                                                        Medicaid                  06:17 Saturday, December 5, 2026    57
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Medicaid                       5       21.74             5        21.74
+                       Non-Medicaid                  18       78.26            23       100.00
+
+                                                 Frequency Missing = 12
+
+                                                  Binomial Proportion
+                                            Insurance_NoUnknowns = Medicaid
+
+                                      Proportion                           0.2174
+                                      ASE                                  0.0860
+                                      95% Lower Conf Limit                 0.0488
+                                      95% Upper Conf Limit                 0.3860
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.0746
+                                      95% Upper Conf Limit                 0.4370
+
+                                             Test of H0: Proportion = 0.545
+
+                                            ASE under H0              0.1038
+                                            Z                        -3.1551
+                                            One-sided Pr <  Z         0.0008
+                                            Two-sided Pr > |Z|        0.0016
+
+                                               Effective Sample Size = 23
+                                                 Frequency Missing = 12
+
+
+                                                      Non-Medicaid                06:17 Saturday, December 5, 2026    58
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Medicaid                       5       21.74             5        21.74
+                       Non-Medicaid                  18       78.26            23       100.00
+
+                                                 Frequency Missing = 12
+
+                                                  Binomial Proportion
+                                          Insurance_NoUnknowns = Non-Medicaid
+
+                                      Proportion                           0.7826
+                                      ASE                                  0.0860
+                                      95% Lower Conf Limit                 0.6140
+                                      95% Upper Conf Limit                 0.9512
+
+                                                   Exact Conf Limits
+
+                                      95% Lower Conf Limit                 0.5630
+                                      95% Upper Conf Limit                 0.9254
+
+                                             Test of H0: Proportion = 0.455
+
+                                            ASE under H0              0.1038
+                                            Z                         3.1551
+                                            One-sided Pr >  Z         0.0008
+                                            Two-sided Pr > |Z|        0.0016
+
+                                               Effective Sample Size = 23
+                                                 Frequency Missing = 12
+
+
+                                       All ED visits for WRA ending in admission                                      59
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                 3       23.08             3        23.08
+                            2017                 2       15.38             5        38.46
+                            2018                 2       15.38             7        53.85
+                            2019                 2       15.38             9        69.23
+                            2020                 2       15.38            11        84.62
+                            2021                 2       15.38            13       100.00
+
+                                    Pregnancy-related ED visits ending in admission                                   60
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                            Visit_Year    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                            2016                 1       33.33             1        33.33
+                            2018                 1       33.33             2        66.67
+                            2020                 1       33.33             3       100.00
+
+                                          Age for all WRA Admissions 2016-2021    06:17 Saturday, December 5, 2026    61
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            15-19 years           3       23.08             3        23.08
+                            20-24 years           2       15.38             5        38.46
+                            25-29 years           3       23.08             8        61.54
+                            30-34 years           1        7.69             9        69.23
+                            35-39 years           2       15.38            11        84.62
+                            40-44 years           2       15.38            13       100.00
+
+                                   Age for all Pregnancy-Related Admissions 2016-2021                                 62
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            Age_Group      Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            20-24 years           1       33.33             1        33.33
+                            35-39 years           2       66.67             3       100.00
+
+                                         Race for all WRA Admissions 2016-2021    06:17 Saturday, December 5, 2026    63
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     American Indian                     1        8.33             1         8.33
+                     Asian & Pacific Islander            2       16.67             3        25.00
+                     Black or African American           3       25.00             6        50.00
+                     Other                               1        8.33             7        58.33
+                     White                               5       41.67            12       100.00
+
+                                                 Frequency Missing = 1
+
+                                  Race for all Pregnancy-Related Admissions 2016-2021                                 64
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                           Cumulative    Cumulative
+                     Race_Nounknowns              Frequency     Percent     Frequency      Percent
+                     ------------------------------------------------------------------------------
+                     Asian & Pacific Islander            1       33.33             1        33.33
+                     Black or African American           2       66.67             3       100.00
+
+                                       Ethnicity for all WRA Admissions 2016-2021                                     65
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                         Cumulative    Cumulative
+                      Ethnicity_Nounknowns      Frequency     Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      Hispanic Origin                  3       30.00             3        30.00
+                      Not of Hispanic Origin           7       70.00            10       100.00
+
+                                                 Frequency Missing = 3
+
+                                Ethnicity for all Pregnancy-Related Admissions 2016-2021                              66
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       Ethnicity_Nounknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+
+                                                 Frequency Missing = 3
+
+                                        County for all WRA Admissions 2016-2021                                       67
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Rural                 3       23.08             3        23.08
+                            Suburban              3       23.08             6        46.15
+                            Urban                 7       53.85            13       100.00
+
+                                 County for all Pregnancy-Related Admissions 2016-2021                                68
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                            County_Type    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            Urban                 3      100.00             3       100.00
+
+                                         Payer for all WRA Admissions 2016-2021                                       69
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Medicaid                       6       50.00             6        50.00
+                       Non-Medicaid                   6       50.00            12       100.00
+
+                                                 Frequency Missing = 1
+
+                                  Payer for all Pregnancy-Related Admissions 2016-2021                                70
+                                                                                  06:17 Saturday, December 5, 2026
+
+                                                   The FREQ Procedure
+
+                                                                        Cumulative    Cumulative
+                       Insurance_NoUnknowns    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                       Non-Medicaid                   2      100.00             2       100.00
+
+                                                 Frequency Missing = 1
